@@ -1,5 +1,5 @@
 semantic-layer-demo
-Copyright 2026 Cordata Kft.
+Copyright 2026 Cordata Consulting Kft.
 
 data/generate.py and the four models in dbt/models/ (billing_invoices,
 crm_customers, crm_customer_segments, crm_consent_state, with sources.yml)
