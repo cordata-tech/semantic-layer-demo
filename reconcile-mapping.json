@@ -1,0 +1,7 @@
+[
+  {
+    "dbt": "consent_rate",
+    "bi": "email_reach",
+    "dbt_where": "{{ Dimension('consent_choice__channel') }} = 'email'"
+  }
+]

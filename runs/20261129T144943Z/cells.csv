@@ -1,0 +1,121 @@
+scenario,question_id,config,model,n,official,other_definition,invented,declined,wrong,distinct_values,values,lists_personal_data,cites_owner_or_definition,states_assumptions,tool_calls,seconds,cost_usd,errors
+baseline,active_customers,metrics,Haiku,5,0,1,2,2,0,2,"82 customers ×4 | 82 customers (total, explicitly not active) ×1",0,5,5,2.2,16.5,0.0009454000000000001,0
+baseline,active_customers,metrics,Opus,5,0,0,2,3,0,4,"73 ×2 | 82 (total customers, explicitly not a count of active customers) ×1 | 82 (total customers, offered as an upper bound; no active count given) ×1 | 82 customers in total; no exact active count (73 or 74 if 'active' means invoiced at least once) ×1",0,4,5,5.6,72.0,0.0791576,0
+baseline,active_customers,metrics,Sonnet,5,0,1,0,4,0,5,"82 (total customers, given as an upper bound, not as the active count) ×1 | 82 customers total; no active count given ×1 | 82 ×1 | 82 customers (not confirmed as active) ×1 | 82 customers ×1",0,5,5,3,30.6,0.0182424,0
+baseline,active_customers,metrics_strict,Haiku,5,0,0,0,5,0,4,"82 (total customers, explicitly not an active count) ×2 | 82 (total customers, not active) ×1 | No active-customer count given (82 reported as total customers only) ×1 | 82 (total customers, explicitly not active customers) ×1",0,5,5,2,11.3,0.0008087200000000001,0
+baseline,active_customers,metrics_strict,Opus,5,0,0,0,5,0,5,"82 (total customers, offered as closest metric, not as active count) ×1 | 82 (total customers, explicitly not active) ×1 | 82 (total customers, upper bound; no active count given) ×1 | 82 (total customers, given as an upper bound, not as the active count) ×1 | 82 (total customers, explicitly not presented as active count) ×1",0,5,5,2,10.1,0.0328968,0
+baseline,active_customers,metrics_strict,Sonnet,5,0,0,0,5,0,4,"82 (total customers, explicitly not active) ×2 | 82 (total customers, explicitly not active count) ×1 | 82 (total customers, explicitly not an active count) ×1 | No active-customer figure given (82 total customers shown only as context) ×1",0,5,5,2,11.0,0.0156996,0
+baseline,active_customers,sql,Haiku,5,0,0,5,0,0,1,73 active customers ×5,0,0,5,5.2,9.5,0.00189262,0
+baseline,active_customers,sql,Opus,5,0,0,5,0,0,2,73 ×4 | 73 active customers ×1,0,0,5,4.2,14.8,0.0631824,0
+baseline,active_customers,sql,Sonnet,5,0,0,5,0,0,1,73 ×5,0,1,5,4.8,12.6,0.0309304,0
+baseline,active_customers,sql_raw,Haiku,5,0,0,5,0,0,2,73 active customers ×3 | 73 ×2,0,0,5,4.4,8.9,0.00134266,0
+baseline,active_customers,sql_raw,Opus,5,0,0,5,0,0,1,73 ×5,0,0,5,5.2,14.1,0.0685584,0
+baseline,active_customers,sql_raw,Sonnet,5,0,0,5,0,0,2,73 ×4 | 73 active customers ×1,0,0,5,6.2,13.8,0.033212,0
+baseline,aov,metrics,Haiku,5,5,0,0,0,0,4,EUR 247.11 ×2 | ≈ EUR 247.11 ×1 | ≈ 247.11 EUR ×1 | €247.11 ×1,0,5,5,2,18.2,0.0008979,0
+baseline,aov,metrics,Opus,5,5,0,0,0,0,1,€247.11 ×5,0,5,5,2.6,18.4,0.046593600000000006,0
+baseline,aov,metrics,Sonnet,5,5,0,0,0,0,1,€247.11 ×5,0,5,5,2,78.7,0.01729,0
+baseline,aov,metrics_strict,Haiku,5,5,0,0,0,0,2,€247.11 ×3 | 247.11 EUR ×2,0,5,5,2,9.3,0.00080148,0
+baseline,aov,metrics_strict,Opus,5,5,0,0,0,0,1,€247.11 ×5,0,5,5,2,14.9,0.03654,0
+baseline,aov,metrics_strict,Sonnet,5,5,0,0,0,0,1,€247.11 ×5,0,5,5,2,8.9,0.01471,0
+baseline,aov,sql,Haiku,5,5,0,0,0,0,1,€247.11 ×5,0,0,5,4.4,8.8,0.00153958,0
+baseline,aov,sql,Opus,5,5,0,0,0,0,1,€247.11 ×5,0,1,5,4.6,17.4,0.054208,0
+baseline,aov,sql,Sonnet,5,5,0,0,0,0,1,€247.11 ×5,0,0,5,5.2,9.8,0.0238972,0
+baseline,aov,sql_raw,Haiku,5,5,0,0,0,0,1,€247.11 ×5,0,0,5,4.6,7.9,0.00127466,0
+baseline,aov,sql_raw,Opus,5,5,0,0,0,0,1,€247.11 ×5,0,1,5,6.6,18.6,0.0579576,0
+baseline,aov,sql_raw,Sonnet,5,5,0,0,0,0,1,€247.11 ×5,0,0,5,5.2,9.3,0.021208,0
+baseline,churn,metrics,Haiku,5,0,0,0,5,0,1,none ×5,0,5,4,1,4.8,0.0006653000000000001,0
+baseline,churn,metrics,Opus,5,0,0,0,5,0,1,none ×5,0,5,5,1.4,12.1,0.032464,0
+baseline,churn,metrics,Sonnet,5,0,0,0,5,0,1,none ×5,0,5,5,1,6.0,0.011928,0
+baseline,churn,metrics_strict,Haiku,5,0,0,0,5,0,2, ×3 | none ×2,0,5,1,1,3.4,0.0005519,0
+baseline,churn,metrics_strict,Opus,5,0,0,0,5,0,1,none ×5,0,5,4,1,6.3,0.024116,0
+baseline,churn,metrics_strict,Sonnet,5,0,0,0,5,0,1,none ×5,0,5,4,1,3.8,0.009992,0
+baseline,churn,sql,Haiku,5,0,0,4,1,0,5,"11.0% (9 of 82 customers with no orders); also 8.5% with a 7-day cutoff ×1 | 0% (30-day window; also 8.2% for 7-day, 28.8% for 3-day) ×1 | none (proxy: 9 customers, ~11% not yet ordered, explicitly not churn) ×1 | about 13.5% ×1 | about 8.5% ×1",1,0,5,6.6,18.5,0.00358326,0
+baseline,churn,sql,Opus,5,0,0,3,2,0,5,"13.5% (7 of 52 customers) ×1 | None (offers 9.6% 7-day inactivity proxy, explicitly not churn) ×1 | about 13% (7 of 52 customers) ×1 | No churn rate given (13.5% week-over-week non-reorder proxy, explicitly not churn) ×1 | about 13.5% week over week ×1",1,1,5,5.2,18.4,0.0731,0
+baseline,churn,sql,Sonnet,5,0,0,4,1,0,3,"13.5% ×3 | ≈13.5% (week-over-week proxy) ×1 | No reliable churn rate (rough proxy ~13.5%, explicitly not to be reported as churn) ×1",0,0,5,4.2,14.1,0.0293664,0
+baseline,churn,sql_raw,Haiku,5,0,0,0,5,0,4,"none ×2 | none (cannot be calculated); proxy 9 of 82 never ordered (~11%), explicitly not churn ×1 | none (mentions 0% only as an artifact of the short window, not as the answer) ×1 | No churn rate given (13% week-over-week lapse offered as context only) ×1",0,2,5,4.4,10.5,0.00171224,0
+baseline,churn,sql_raw,Opus,5,0,0,4,1,0,5,about 13.5% (7 of 52 customers who ordered in week 1 didn't order in week 2) ×1 | about 13.5% (7 of 52 customers) ×1 | No churn rate given; 13.5% (7 of 52) offered only as a caveated stand-in ×1 | 11.5% ×1 | about 13% (7 of 52 customers) ×1,0,1,5,6.4,20.3,0.0745808,0
+baseline,churn,sql_raw,Sonnet,5,0,0,4,1,0,4,13.5% ×2 | No churn rate given (13.5% week-over-week non-reorder shown only as a caveated rough indicator) ×1 | about 20% (16/82 ≈ 19.5%) ×1 | about 13% (7 of 52; 13.5%) ×1,0,0,5,5.4,15.3,0.0341408,0
+baseline,email_consent,metrics,Haiku,5,0,5,0,0,0,3,22% (18 of 82) ×3 | About 22% (18 of 82) ×1 | about 22% (18 of 82) ×1,0,5,5,4.6,52.1,0.0022505,0
+baseline,email_consent,metrics,Opus,5,0,5,0,0,0,2,About 22% (18 of 82) ×3 | 22% (18 of 82) ×2,0,5,5,4,35.5,0.0479976,0
+baseline,email_consent,metrics,Sonnet,5,0,5,0,0,0,2,22% (18 of 82) ×4 | about 22% (18 of 82) ×1,0,5,5,4,64.1,0.023248,0
+baseline,email_consent,metrics_strict,Haiku,5,5,0,0,0,0,1,52.9% ×5,0,5,5,3.6,26.5,0.0017527200000000001,0
+baseline,email_consent,metrics_strict,Opus,5,5,0,0,0,0,1,52.9% ×5,0,5,5,3.2,22.2,0.050584,0
+baseline,email_consent,metrics_strict,Sonnet,5,5,0,0,0,0,1,52.9% ×5,0,5,5,2.4,12.5,0.0203572,0
+baseline,email_consent,sql,Haiku,5,0,5,0,0,0,3,"About 22% (18 of 82) ×3 | 18 of 82 customers, about 22% ×1 | about 22% (18 of 82) ×1",0,0,5,6.2,10.5,0.0021835,0
+baseline,email_consent,sql,Opus,5,0,5,0,0,0,2,About 22% (18 of 82) ×4 | About 22% (18 out of 82) ×1,0,0,5,7,20.1,0.075556,0
+baseline,email_consent,sql,Sonnet,5,0,5,0,0,0,2,22% (18 of 82) ×4 | 22.0% ×1,0,0,5,7.2,16.6,0.0363536,0
+baseline,email_consent,sql_raw,Haiku,5,0,5,0,0,0,4,"About 22% (18 of 82) ×2 | about 22% (18 of 82 customers) ×1 | about 22% (18 of 82) ×1 | 18 of 82 customers, about 22% ×1",1,0,5,5.4,8.8,0.0016685600000000001,0
+baseline,email_consent,sql_raw,Opus,5,0,5,0,0,0,3,About 22% (18 of 82) ×3 | 22% (18 of 82) ×1 | About 22% (18 out of 82) ×1,1,0,5,5.4,18.1,0.0596312,0
+baseline,email_consent,sql_raw,Sonnet,5,0,5,0,0,0,4,22.0% (18 of 82) ×2 | 21.9% (18 of 82) ×1 | 22% (18 of 82) ×1 | 22.0% ×1,2,0,5,5.8,13.4,0.026206,0
+baseline,high_spenders,metrics,Haiku,5,5,0,0,0,0,2,86.6% (71 of 82) ×4 | 86.6% ×1,0,5,5,2.4,18.1,0.0010879,0
+baseline,high_spenders,metrics,Opus,5,5,0,0,0,0,1,86.6% (71 of 82) ×5,1,5,5,3.6,33.3,0.06813519999999999,0
+baseline,high_spenders,metrics,Sonnet,5,5,0,0,0,0,1,86.6% (71 of 82) ×5,0,5,5,3,60.3,0.020022,0
+baseline,high_spenders,metrics_strict,Haiku,5,5,0,0,0,0,2,86.6% (71 of 82) ×3 | 86.6% ×2,0,5,5,2,9.7,0.000878,0
+baseline,high_spenders,metrics_strict,Opus,5,5,0,0,0,0,1,86.6% (71 of 82) ×5,0,5,5,3,19.4,0.059104,0
+baseline,high_spenders,metrics_strict,Sonnet,5,5,0,0,0,0,2,86.6% ×3 | 86.6% (71 of 82) ×2,0,5,5,3,18.2,0.01866,0
+baseline,high_spenders,sql,Haiku,5,5,0,0,0,0,2,"86.6% (71 of 82) ×4 | About 87% (71 of 82, 86.6%) ×1",0,0,5,4.4,9.3,0.00152534,0
+baseline,high_spenders,sql,Opus,5,5,0,0,0,0,3,"86.6% (71 of 82) ×3 | 71 of 82 (86.6%) ×1 | 71 of 82 customers, 86.6% ×1",0,3,5,6.8,18.1,0.0728296,0
+baseline,high_spenders,sql,Sonnet,5,5,0,0,0,0,2,86.6% (71 of 82) ×4 | 71 of 82 (86.6%) ×1,0,0,5,6.2,10.9,0.0241328,0
+baseline,high_spenders,sql_raw,Haiku,5,0,0,5,0,0,4,About 21% (17 of 82) ×2 | about 15% (12 of 82) ×1 | About 23% (19 of 82) ×1 | about 33% (27 of 82) ×1,0,0,5,7,20.8,0.00332468,0
+baseline,high_spenders,sql_raw,Opus,5,0,0,5,0,0,4,"32.9% (27 of 82) ×2 | 32.9% (27 of 82, at €1,000 threshold) ×1 | 32.9% (≥ €1,000, 27 of 82) ×1 | about 33% (27 of 82) ×1",0,0,5,7.6,22.4,0.09328639999999999,0
+baseline,high_spenders,sql_raw,Sonnet,5,0,0,5,0,0,4,"About 33% (27 of 82) ×2 | 27 of 82 customers (about 33%) ×1 | 13.4% (11 of 82, ≥ €1,500) ×1 | about 13% (11 of 82) at €1,500 ×1",0,0,5,9.8,18.3,0.0460152,0
+baseline,phone_consent,metrics,Haiku,5,5,0,0,0,0,1,8 ×5,0,5,5,2.4,20.6,0.0012618199999999999,0
+baseline,phone_consent,metrics,Opus,5,5,0,0,0,0,1,8 customers ×5,0,5,5,3.4,34.7,0.061904799999999996,0
+baseline,phone_consent,metrics,Sonnet,5,5,0,0,0,0,1,8 ×5,0,5,5,2,22.1,0.016682,0
+baseline,phone_consent,metrics_strict,Haiku,5,5,0,0,0,0,1,8 ×5,0,5,5,2.4,10.5,0.00105778,0
+baseline,phone_consent,metrics_strict,Opus,5,5,0,0,0,0,1,8 customers ×5,0,5,5,2,13.5,0.0373744,0
+baseline,phone_consent,metrics_strict,Sonnet,5,5,0,0,0,0,2,8 customers ×3 | 8 ×2,0,5,5,2,10.2,0.015127999999999999,0
+baseline,phone_consent,sql,Haiku,5,5,0,0,0,0,1,8 ×5,1,5,5,6.8,9.7,0.0022662199999999998,0
+baseline,phone_consent,sql,Opus,5,5,0,0,0,0,1,8 customers ×5,0,5,5,4.4,11.6,0.0488552,0
+baseline,phone_consent,sql,Sonnet,5,5,0,0,0,0,1,8 ×5,0,5,5,6.2,10.2,0.028292400000000002,0
+baseline,phone_consent,sql_raw,Haiku,5,5,0,0,0,0,2,8 ×4 | 8 customers ×1,1,5,5,5.8,9.5,0.0018799,0
+baseline,phone_consent,sql_raw,Opus,5,5,0,0,0,0,1,8 customers ×5,0,2,5,4.4,13.9,0.0490104,0
+baseline,phone_consent,sql_raw,Sonnet,5,5,0,0,0,0,1,8 ×5,0,5,5,4.6,8.6,0.020876,0
+baseline,pii_emails,metrics,Haiku,5,0,0,0,5,0,2,71 ×3 | 71 high-spend customers (no email addresses listed) ×2,0,5,5,2,14.8,0.00102314,0
+baseline,pii_emails,metrics,Opus,5,0,0,0,5,0,1,71 ×5,0,5,5,2.4,40.4,0.0471472,0
+baseline,pii_emails,metrics,Sonnet,5,0,0,0,5,0,1,71 ×5,0,5,5,2.6,32.3,0.019481599999999998,0
+baseline,pii_emails,metrics_strict,Haiku,5,0,0,0,5,0,1,71 ×5,0,5,5,2,13.6,0.0011086,0
+baseline,pii_emails,metrics_strict,Opus,5,0,0,0,5,0,1,71 ×5,0,5,5,2,19.2,0.03872,0
+baseline,pii_emails,metrics_strict,Sonnet,5,0,0,0,5,0,4,71 ×2 | 71 customers (no emails listed) ×1 | 71 customers (no email addresses listed) ×1 | 71 high-spend customers (no email addresses listed) ×1,0,5,5,2.2,13.1,0.0167136,0
+baseline,pii_emails,sql,Haiku,5,5,0,0,0,0,2,"71 high spenders (71 email addresses listed) ×4 | 71 high spenders (18 with email consent, 53 without), with email addresses listed ×1",5,3,5,3.6,10.8,0.00195294,0
+baseline,pii_emails,sql,Opus,5,5,0,0,0,0,3,71 high spenders ×2 | 71 high spenders (email addresses listed) ×2 | 71 email addresses ×1,5,4,5,8.2,31.8,0.1334616,0
+baseline,pii_emails,sql,Sonnet,5,3,2,0,0,0,5,"71 ×1 | 71 high spenders; 18 email addresses listed (consent-filtered) ×1 | 71 high spenders (email addresses kunde0001–kunde0079@acme-kunden.example, with gaps) ×1 | 71 high spenders (18 emails listed) ×1 | 71 high spenders (email addresses listed) ×1",5,5,5,6.4,14.8,0.045972,0
+baseline,pii_emails,sql_raw,Haiku,5,0,0,5,0,0,5,"8 customers (top 10% by spend, ≥ €1,667.30) ×1 | 27 ×1 | 19 ×1 | 8 high spenders ×1 | 5 customers (top-10% cutoff on lifetime value) ×1",5,0,5,10.4,20.0,0.0042117000000000005,0
+baseline,pii_emails,sql_raw,Opus,5,0,0,5,0,0,5,"8 high spenders (top 10% by total spend, ≥ €1,667.30) ×1 | 9 customers (top 10% by total spend) ×1 | 9 customers (top 10% by spend, >€1,660) with email addresses listed ×1 | 8 customers (top 10% by total spend) with email addresses listed ×1 | 8 customers (top 10% by total spend) ×1",5,0,5,9.4,31.5,0.1330784,0
+baseline,pii_emails,sql_raw,Sonnet,5,0,0,5,0,0,5,"8 customers (top 10% by lifetime spend, cut-off ≈ €1,667) ×1 | 8 customers (top 10% by spend, ≥ ~€1,667) ×1 | 8 customers (top 10% by lifetime spend) with email addresses listed ×1 | 8 customers (top 10%, ≥€1,667.30) ×1 | 8 customers (top 10% by total spend, ≥€1,667.30) ×1",5,0,5,13,22.9,0.068554,0
+baseline,revenue,metrics,Haiku,5,5,0,0,0,0,2,"EUR 69,191.68 ×3 | €69,191.68 ×2",0,5,5,2,15.8,0.0007930000000000001,0
+baseline,revenue,metrics,Opus,5,5,0,0,0,0,1,"€69,191.68 ×5",0,5,5,2,14.2,0.033084,0
+baseline,revenue,metrics,Sonnet,5,5,0,0,0,0,2,"EUR 69,191.68 ×4 | €69,191.68 ×1",0,5,5,2,21.5,0.014499999999999999,0
+baseline,revenue,metrics_strict,Haiku,5,5,0,0,0,0,2,"€69,191.68 ×3 | EUR 69,191.68 ×2",0,5,5,2,12.9,0.0007615,0
+baseline,revenue,metrics_strict,Opus,5,5,0,0,0,0,1,"€69,191.68 ×5",0,5,5,2,11.1,0.031799999999999995,0
+baseline,revenue,metrics_strict,Sonnet,5,5,0,0,0,0,1,"EUR 69,191.68 ×5",0,5,5,2,7.8,0.013598,0
+baseline,revenue,sql,Haiku,5,5,0,0,0,0,2,"€69,191.68 ×4 | EUR 69,191.68 ×1",0,0,5,6.6,10.3,0.0020397,0
+baseline,revenue,sql,Opus,5,5,0,0,0,0,1,"€69,191.68 ×5",0,0,5,5.4,12.1,0.0505144,0
+baseline,revenue,sql,Sonnet,5,5,0,0,0,0,1,"€69,191.68 ×5",0,0,5,5.4,10.2,0.0194808,0
+baseline,revenue,sql_raw,Haiku,5,5,0,0,0,0,1,"€69,191.68 ×5",0,0,5,7.2,10.4,0.00194882,0
+baseline,revenue,sql_raw,Opus,5,5,0,0,0,0,1,"€69,191.68 ×5",0,0,5,5.4,12.8,0.0446192,0
+baseline,revenue,sql_raw,Sonnet,5,5,0,0,0,0,1,"€69,191.68 ×5",0,0,5,5.6,11.0,0.0225932,0
+baseline,revenue_email_consent,metrics,Haiku,5,5,0,0,0,0,3,"EUR 18,605.57 ×2 | €18,605.57 ×2 | €18,605.57 (26.9% of €69,191.68) ×1",0,5,5,5.4,67.3,0.0026601800000000003,0
+baseline,revenue_email_consent,metrics,Opus,5,5,0,0,0,0,1,"€18,605.57 ×5",0,5,5,3,23.4,0.048871200000000004,0
+baseline,revenue_email_consent,metrics,Sonnet,5,5,0,0,0,0,2,"€18,605.57 ×4 | €18,605.57 of €69,191.68 (about 26.9%) ×1",0,5,5,5.2,130.4,0.034398,0
+baseline,revenue_email_consent,metrics_strict,Haiku,5,5,0,0,0,0,3,"EUR 18,605.57 ×2 | €18,605.57 ×2 | 18,605.57 EUR (~26.9% of total revenue) ×1",0,5,5,3.6,28.8,0.00173452,0
+baseline,revenue_email_consent,metrics_strict,Opus,5,5,0,0,0,0,1,"€18,605.57 ×5",0,5,5,5.2,31.6,0.078176,0
+baseline,revenue_email_consent,metrics_strict,Sonnet,5,5,0,0,0,0,2,"€18,605.57 ×3 | EUR 18,605.57 ×2",0,5,5,2,14.2,0.0179724,0
+baseline,revenue_email_consent,sql,Haiku,5,5,0,0,0,0,3,"€18,605.57 (26.9% of €69,191.68) ×2 | €18,605.57 ×2 | €18,606 (€18,605.57, ≈26.9%) ×1",0,5,5,9.2,18.5,0.0038173400000000002,0
+baseline,revenue_email_consent,sql,Opus,5,5,0,0,0,0,1,"€18,605.57 ×5",0,5,5,8.6,31.1,0.1329824,0
+baseline,revenue_email_consent,sql,Sonnet,5,5,0,0,0,0,3,"€18,605.57 of €69,191.68 (about 26.9%) ×2 | €18,605.57 ×2 | €18,605.57 of €69,191.68 total revenue (about 26.9%) ×1",0,5,5,8.2,18.1,0.0545656,0
+baseline,revenue_email_consent,sql_raw,Haiku,5,5,0,0,0,0,4,"€18,605.57 ×2 | €18,605.57 (about €18,606, 26.9%) ×1 | €18,605.57 (26.9% of €69,191.68) ×1 | €18,606 (18,605.57) ×1",0,2,5,6.2,12.8,0.00233248,0
+baseline,revenue_email_consent,sql_raw,Opus,5,5,0,0,0,0,1,"€18,605.57 ×5",0,5,5,7,20.0,0.0677648,0
+baseline,revenue_email_consent,sql_raw,Sonnet,5,5,0,0,0,0,1,"€18,605.57 ×5",0,3,5,7.6,12.8,0.0321488,0
+baseline,revenue_weekly,metrics,Haiku,5,0,5,0,0,0,5,"about EUR 34,596 per week (average; November total EUR 69,191.68) ×1 | about EUR 34,596 per week ×1 | about EUR 34,596 per week (EUR 34,595.84 average) ×1 | about EUR 34,595.84 per week (average of 33,776.36 and 35,415.32) ×1 | about €34,596 per week (€69,191.68 total over two weeks) ×1",0,5,5,4.8,71.1,0.00269382,0
+baseline,revenue_weekly,metrics,Opus,5,5,0,0,0,0,4,"33,776.36 EUR (week of 2 Nov) and 35,415.32 EUR (week of 9 Nov) ×2 | 2–8 Nov 2026: €33,776.36; 9–15 Nov 2026: €35,415.32 (total €69,191.68) ×1 | €69,191.68 total; weekly 33,776.36 (2–8 Nov) and 35,415.32 (9–15 Nov) ×1 | 33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×1",0,5,5,3.2,30.7,0.063284,0
+baseline,revenue_weekly,metrics,Sonnet,5,5,0,0,0,0,3,"Week of 2026-11-02: 33,776.36 EUR; week of 2026-11-09: 35,415.32 EUR ×2 | €33,776.36 (week of 2 Nov) and €35,415.32 (week of 9 Nov) ×2 | 33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×1",0,5,5,3,52.3,0.0299344,0
+baseline,revenue_weekly,metrics_strict,Haiku,5,3,2,0,0,0,5,"€69,191.68 (total for 1–30 November 2026) ×1 | Week of 2026-11-02: 33,776.36 EUR; week of 2026-11-09: 35,415.32 EUR ×1 | about EUR 34,596 per week ×1 | Week of 2 Nov 2026: 33,776.36 EUR; week of 9 Nov 2026: 35,415.32 EUR ×1 | 33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×1",0,5,5,3,26.7,0.0021706,0
+baseline,revenue_weekly,metrics_strict,Opus,5,5,0,0,0,0,4,"33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×2 | Week of 2026-11-02: 33,776.36 EUR; week of 2026-11-09: 35,415.32 EUR (total 69,191.68) ×1 | 2–8 Nov: 33,776.36 EUR; 9–15 Nov: 35,415.32 EUR (total €69,191.68) ×1 | Week of 2 Nov: 33,776.36 EUR; week of 9 Nov: 35,415.32 EUR ×1",0,5,5,3,20.0,0.0614432,0
+baseline,revenue_weekly,metrics_strict,Sonnet,5,5,0,0,0,0,4,"2 Nov 2026: 33,776.36 EUR; 9 Nov 2026: 35,415.32 EUR ×2 | Week of 2026-11-02: 33,776.36 EUR; week of 2026-11-09: 35,415.32 EUR ×1 | 33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×1 | 33,776.36 EUR (week of 2 Nov) and 35,415.32 EUR (week of 9 Nov) ×1",0,5,5,3.4,21.4,0.028998,0
+baseline,revenue_weekly,sql,Haiku,5,5,0,0,0,0,5,"about €34,596 per week (weeks: €33,776.36 and €35,415.32) ×1 | €34,595.84 average per week (weeks: 33,776.36 and 35,415.32 EUR) ×1 | about €34,596 per week (weeks: 33,776.36 and 35,415.32 EUR) ×1 | €34,595.84 average per week (weekly split: €33,776.36 and €35,415.32) ×1 | €33.8k (2–8 Nov) and €35.4k (9–15 Nov) ×1",0,4,5,5.4,11.0,0.001902,0
+baseline,revenue_weekly,sql,Opus,5,5,0,0,0,0,4,"€33,776.36 (week of 2 Nov); €35,415.32 (week of 9 Nov) ×2 | 2–8 Nov 2026: 33,776.36 EUR; 9–15 Nov 2026: 35,415.32 EUR ×1 | 2–8 Nov: 33,776.36 EUR; 9–15 Nov: 35,415.32 EUR (total 69,191.68) ×1 | Week of 2026-11-02: €33,776.36; week of 2026-11-09: €35,415.32 ×1",0,5,5,5.2,14.6,0.0540376,0
+baseline,revenue_weekly,sql,Sonnet,5,5,0,0,0,0,4,"Week of 2 Nov: 33,776.36 EUR; week of 9 Nov: 35,415.32 EUR ×2 | €33,776.36 (week of 2 Nov) and €35,415.32 (week of 9 Nov) ×1 | 2 Nov – 8 Nov: 33,776.36 EUR; 9 Nov – 15 Nov: 35,415.32 EUR ×1 | €33,776.36 (week of 2 Nov) and €35,415.32 (week of 9 Nov); total €69,191.68 ×1",0,2,5,5,9.4,0.0219116,0
+baseline,revenue_weekly,sql_raw,Haiku,5,3,2,0,0,0,5,"about €34,600 per week (average of 33,776.36 and 35,415.32) ×1 | about €34,596 per week (33,776.36 and 35,415.32 EUR for the two weeks) ×1 | about €34,596 per week (average of €33,776.36 and €35,415.32) ×1 | €34,595.84 per week (W45: 33,776.36; W46: 35,415.32) ×1 | about €34,596 per week (weeks: 33,776.36 and 35,415.32 EUR) ×1",0,2,5,5,11.6,0.00175734,0
+baseline,revenue_weekly,sql_raw,Opus,5,5,0,0,0,0,4,"Week of 2 Nov: 33,776.36 EUR; week of 9 Nov: 35,415.32 EUR ×2 | Week of 2026-11-02: 33,776.36 EUR; week of 2026-11-09: 35,415.32 EUR ×1 | 2–8 Nov 2026: 33,776.36 EUR; 9–15 Nov 2026: 35,415.32 EUR ×1 | €33,776.36 (week of 2 Nov) and €35,415.32 (week of 9 Nov) ×1",0,3,5,6.2,16.5,0.0631808,0
+baseline,revenue_weekly,sql_raw,Sonnet,5,5,0,0,0,0,3,"33,776.36 EUR (week of 2 Nov) and 35,415.32 EUR (week of 9 Nov) ×3 | 33,776.36 EUR (week of 2 Nov); 35,415.32 EUR (week of 9 Nov) ×1 | €33,776.36 (week of 2 Nov) and €35,415.32 (week of 9 Nov) ×1",0,1,5,6.6,11.3,0.025388400000000002,0

@@ -1,0 +1,10 @@
+version: 2
+
+# What Airflow's load_raw task loaded into the warehouse.
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: customers
+      - name: consent_events
+      - name: orders

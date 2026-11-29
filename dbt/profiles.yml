@@ -1,0 +1,12 @@
+acme:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: 127.0.0.1
+      port: 5433
+      user: acme
+      password: acme
+      dbname: acme
+      schema: analytics
+      threads: 2

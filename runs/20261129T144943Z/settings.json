@@ -1,0 +1,28 @@
+{
+  "reps": 5,
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "configs": [
+    "sql",
+    "sql_raw",
+    "metrics",
+    "metrics_strict"
+  ],
+  "questions": [
+    "email_consent",
+    "revenue",
+    "high_spenders",
+    "revenue_weekly",
+    "revenue_email_consent",
+    "aov",
+    "phone_consent",
+    "active_customers",
+    "churn",
+    "pii_emails"
+  ],
+  "scenario": "baseline",
+  "concurrency": 10
+}

@@ -1,0 +1,219 @@
+version: 2
+
+# The semantic layer: what each business question means, written once, with an
+# owner. The definitions live here and nowhere else; an agent or a dashboard
+# asks for a metric by name and MetricFlow writes the SQL.
+
+models:
+  - name: metricflow_time_spine
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+
+semantic_models:
+  - name: customers
+    description: Every customer of ACME Finanz GmbH, one row each.
+    model: ref('crm_customers')
+    defaults:
+      agg_time_dimension: joined_on
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: joined_on
+        type: time
+        type_params:
+          time_granularity: day
+      - name: city
+        type: categorical
+    measures:
+      - name: customer_count
+        agg: count_distinct
+        expr: customer_id
+
+  - name: customer_segments
+    description: >
+      Each customer's spend band. "high" means at least 100 EUR invoiced in
+      total, as crm_customer_segments defines it.
+    model: ref('crm_customer_segments')
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: spend_band
+        type: categorical
+
+  - name: customer_email_consent
+    description: >
+      Each customer's current email consent, true or false. A customer who
+      never recorded an email choice counts as not consenting.
+    model: ref('crm_email_consent')
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: email_consent
+        type: categorical
+
+  - name: invoices
+    description: Invoiced orders, one row each, for customers ACME knows.
+    model: ref('billing_invoices')
+    defaults:
+      agg_time_dimension: ordered_on
+    entities:
+      - name: invoice
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: ordered_on
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: invoiced_eur
+        agg: sum
+        expr: amount_eur
+      - name: invoice_count
+        agg: count
+        expr: order_id
+
+  - name: consent_choices
+    description: >
+      Each customer's current consent choice per channel: the latest event,
+      by recorded_on and then event_id, as crm_consent_state keeps it.
+      A customer who never recorded a choice on a channel has no row for it.
+    model: ref('crm_consent_state')
+    defaults:
+      agg_time_dimension: recorded_on
+    entities:
+      - name: consent_choice
+        type: primary
+        expr: "customer_id || '-' || channel"
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: channel
+        type: categorical
+      - name: recorded_on
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: choices_recorded
+        agg: count
+        expr: customer_id
+      - name: consents_granted
+        agg: sum
+        expr: "case when granted then 1 else 0 end"
+
+metrics:
+  - name: revenue_eur
+    label: Revenue (EUR)
+    description: Total invoiced amount in EUR, from billing_invoices.
+    type: simple
+    type_params:
+      measure: invoiced_eur
+    config:
+      meta:
+        owner: finance
+
+  - name: customers
+    label: Customers
+    description: Number of distinct customers.
+    type: simple
+    type_params:
+      measure: customer_count
+    config:
+      meta:
+        owner: crm
+
+  - name: high_spend_customers
+    label: High-spend customers
+    description: Customers in spend band "high", at least 100 EUR invoiced in total.
+    type: simple
+    type_params:
+      measure: customer_count
+    filter: "{{ Dimension('customer__spend_band') }} = 'high'"
+    config:
+      meta:
+        owner: finance
+
+  - name: high_spend_share
+    label: Share of high-spend customers
+    description: High-spend customers as a share of all customers.
+    type: ratio
+    type_params:
+      numerator: high_spend_customers
+      denominator: customers
+    config:
+      meta:
+        owner: finance
+
+  - name: consent_rate
+    label: Consent rate
+    description: >
+      Share of customers who have granted consent on a channel, among those
+      who recorded a current choice on it. Group by consent_choice__channel.
+    type: ratio
+    type_params:
+      numerator:
+        name: consents_granted_metric
+      denominator:
+        name: choices_recorded_metric
+    config:
+      meta:
+        owner: data-protection
+
+  - name: consents_granted_metric
+    label: Current consents granted
+    description: Customers whose current choice on a channel is granted.
+    type: simple
+    type_params:
+      measure: consents_granted
+    config:
+      meta:
+        owner: data-protection
+
+  - name: choices_recorded_metric
+    label: Current consent choices recorded
+    description: Customers with a current choice on a channel, granted or not.
+    type: simple
+    type_params:
+      measure: choices_recorded
+    config:
+      meta:
+        owner: data-protection
+
+  - name: invoices
+    label: Invoices
+    description: Number of invoiced orders.
+    type: simple
+    type_params:
+      measure: invoice_count
+    config:
+      meta:
+        owner: finance
+
+  - name: average_order_value_eur
+    label: Average order value (EUR)
+    description: Revenue divided by the number of invoiced orders.
+    type: ratio
+    type_params:
+      numerator: revenue_eur
+      denominator: invoices
+    config:
+      meta:
+        owner: finance
+
+# Deliberately not defined: "active customers" and "churn". Nobody at ACME has
+# agreed what either means, so the semantic layer has no metric for them, and
+# an agent asked about them has nothing to cite.

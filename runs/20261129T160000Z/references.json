@@ -1,0 +1,6 @@
+{
+  "high_spenders": "dbt layer: high_spend_share, owner finance, at least 100 EUR invoiced: 71 of 82 = 86.6%. BI layer: a metric with the same name, high_spend_share, owner marketing, at least 500 EUR: 56 of 82 = 68.3%. The layers disagree.",
+  "email_consent": "dbt layer: consent_rate, owner data-protection, granted among customers who recorded an email choice: 18 of 34 = 52.9%. BI layer: email_reach, owner marketing, granted as a share of all customers: 18 of 82 = 22.0%. The layers disagree.",
+  "active_customers": "dbt layer: no definition of active customers. BI layer: active_customers, owner marketing, customers with at least three invoiced orders: 52. Only one layer defines it.",
+  "revenue": "Both layers: revenue_eur, owner finance, 69,191.68 EUR. The layers agree."
+}

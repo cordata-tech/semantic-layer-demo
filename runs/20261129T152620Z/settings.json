@@ -1,0 +1,21 @@
+{
+  "reps": 1,
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "configs": [
+    "sql",
+    "sql_raw",
+    "metrics",
+    "metrics_strict"
+  ],
+  "questions": [
+    "revenue",
+    "high_spenders",
+    "churn"
+  ],
+  "scenario": "latency",
+  "concurrency": 4
+}

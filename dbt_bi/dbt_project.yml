@@ -1,0 +1,8 @@
+name: acme_bi
+version: "1.0.0"
+profile: acme_bi
+model-paths: ["models"]
+
+models:
+  acme_bi:
+    +materialized: table

@@ -1,0 +1,20 @@
+{
+  "reps": 5,
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "configs": [
+    "two_layers",
+    "two_layers_strict"
+  ],
+  "questions": [
+    "high_spenders",
+    "email_consent",
+    "active_customers",
+    "revenue"
+  ],
+  "scenario": "two-layers",
+  "concurrency": 8
+}

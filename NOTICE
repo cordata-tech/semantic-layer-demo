@@ -1,0 +1,8 @@
+semantic-layer-demo
+Copyright 2026 Cordata Kft.
+
+data/generate.py and the four models in dbt/models/ (billing_invoices,
+crm_customers, crm_customer_segments, crm_consent_state, with sources.yml)
+are copied unchanged from qedro-lab (https://github.com/cordata-tech/qedro-lab)
+at commit a239d8c, under the Apache License 2.0. Everything in them is
+fictitious: ACME Finanz GmbH, its customers and their orders do not exist.

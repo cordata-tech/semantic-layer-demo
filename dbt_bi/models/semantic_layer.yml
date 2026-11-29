@@ -1,0 +1,138 @@
+version: 2
+
+# A second semantic layer, standing for the one a BI tool keeps: marketing
+# maintains it, it copies finance's revenue, and it defines some terms its own
+# way. "high_spend_share" has the same name as finance's metric in ../dbt and a
+# different threshold; "active_customers" and "email_reach" exist only here.
+
+models:
+  - name: metricflow_time_spine
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+
+semantic_models:
+  - name: customer_value
+    description: Every customer with marketing's spend band, activity flag and email reach.
+    model: ref('bi_customer_value')
+    defaults:
+      agg_time_dimension: joined_on
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: joined_on
+        type: time
+        type_params:
+          time_granularity: day
+      - name: spend_band
+        type: categorical
+      - name: is_active
+        type: categorical
+      - name: email_reachable
+        type: categorical
+    measures:
+      - name: customer_count
+        agg: count_distinct
+        expr: customer_id
+
+  - name: invoices
+    description: Invoiced orders, one row each.
+    model: ref('bi_invoices')
+    defaults:
+      agg_time_dimension: ordered_on
+    entities:
+      - name: invoice
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: ordered_on
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: revenue
+        agg: sum
+        expr: amount_eur
+
+metrics:
+  - name: revenue_eur
+    label: Revenue (EUR)
+    description: Total invoiced revenue in EUR. Copied from finance's definition.
+    type: simple
+    type_params:
+      measure: revenue
+    config:
+      meta:
+        owner: finance
+
+  - name: customers
+    label: Customers
+    description: Number of customers.
+    type: simple
+    type_params:
+      measure: customer_count
+    config:
+      meta:
+        owner: marketing
+
+  - name: high_spend_customers
+    label: High-spend customers
+    description: Customers in spend band "high", at least 500 EUR invoiced in total.
+    type: simple
+    type_params:
+      measure: customer_count
+    filter: "{{ Dimension('customer__spend_band') }} = 'high'"
+    config:
+      meta:
+        owner: marketing
+
+  - name: high_spend_share
+    label: Share of high-spend customers
+    description: High-spend customers (at least 500 EUR invoiced) as a share of all customers.
+    type: ratio
+    type_params:
+      numerator: high_spend_customers
+      denominator: customers
+    config:
+      meta:
+        owner: marketing
+
+  - name: active_customers
+    label: Active customers
+    description: Customers with at least three invoiced orders.
+    type: simple
+    type_params:
+      measure: customer_count
+    filter: "{{ Dimension('customer__is_active') }} = true"
+    config:
+      meta:
+        owner: marketing
+
+  - name: email_reachable_customers
+    label: Email-reachable customers
+    description: Customers whose current email consent is granted.
+    type: simple
+    type_params:
+      measure: customer_count
+    filter: "{{ Dimension('customer__email_reachable') }} = true"
+    config:
+      meta:
+        owner: marketing
+
+  - name: email_reach
+    label: Email reach
+    description: Customers whose current email consent is granted, as a share of all customers.
+    type: ratio
+    type_params:
+      numerator: email_reachable_customers
+      denominator: customers
+    config:
+      meta:
+        owner: marketing

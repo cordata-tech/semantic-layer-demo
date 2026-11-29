@@ -1,0 +1,16 @@
+# The warehouse: one Postgres, the version qedro-lab pins, reachable from this
+# machine only. Credentials are a fictitious company's local defaults.
+services:
+  warehouse:
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: acme
+      POSTGRES_DB: acme
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acme -d acme"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

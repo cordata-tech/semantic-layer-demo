@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+data/day-*/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+dbt_bi/target/
+dbt_bi/logs/
+dbt_bi/.user.yml

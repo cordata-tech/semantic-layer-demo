@@ -1,0 +1,11 @@
+version: 2
+
+# The BI tool's semantic layer reads the curated models the data engineers
+# build in the main dbt project, as a BI tool connected to the warehouse would.
+sources:
+  - name: analytics
+    schema: analytics
+    tables:
+      - name: crm_customers
+      - name: billing_invoices
+      - name: crm_email_consent

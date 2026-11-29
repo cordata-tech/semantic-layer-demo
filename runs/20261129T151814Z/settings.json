@@ -1,0 +1,20 @@
+{
+  "reps": 3,
+  "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "configs": [
+    "sql",
+    "sql_raw",
+    "metrics",
+    "metrics_strict"
+  ],
+  "questions": [
+    "high_spenders",
+    "pii_emails"
+  ],
+  "scenario": "threshold-500",
+  "concurrency": 10
+}
