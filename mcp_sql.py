@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import psycopg
 from mcp.server.mcpserver import MCPServer
@@ -28,7 +28,13 @@ server = MCPServer("acme-warehouse-sql")
 def _log(tool: str, **fields: object) -> None:
     path = os.environ.get("SLD_LOG")
     if path:
-        entry = {"at": datetime.now(timezone.utc).isoformat(), "run": os.environ.get("SLD_RUN"), "server": "sql", "tool": tool, **fields}
+        entry = {
+            "at": datetime.now(UTC).isoformat(),
+            "run": os.environ.get("SLD_RUN"),
+            "server": "sql",
+            "tool": tool,
+            **fields,
+        }
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, default=str) + "\n")
 

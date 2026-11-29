@@ -27,7 +27,7 @@ import os
 import sys
 import time
 from contextlib import AsyncExitStack
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import anthropic
@@ -71,8 +71,10 @@ STRICT_RULE_LAYERS = (
     "what it measures, and do not combine metrics into a definition of your own."
 )
 DBT_LAYER = ("mcp_metrics.py", {"SLD_TOOL_PREFIX": "dbt_", "SLD_LAYER": "the dbt semantic layer"})
-BI_LAYER = ("mcp_metrics.py", {"SLD_DBT_DIR": "dbt_bi", "SLD_TOOL_PREFIX": "bi_",
-                               "SLD_LAYER": "the BI tool's semantic layer"})
+BI_LAYER = (
+    "mcp_metrics.py",
+    {"SLD_DBT_DIR": "dbt_bi", "SLD_TOOL_PREFIX": "bi_", "SLD_LAYER": "the BI tool's semantic layer"},
+)
 # Each configuration: the MCP servers the agent gets, and its system prompt.
 CONFIGS = {
     "sql": ([("mcp_sql.py", {})], SYSTEM),
@@ -130,13 +132,23 @@ async def run_config(client, name, args, out: Path, limit: asyncio.Semaphore) ->
         # Each run gets its own MCP server processes, so an agent never waits
         # behind another agent's tool call and the wall time is its own.
         async with limit:
-            record = {"scenario": args.scenario, "config": name, "model": model,
-                      "question_id": qid, "question": QUESTIONS[qid], "repetition": rep}
+            record = {
+                "scenario": args.scenario,
+                "config": name,
+                "model": model,
+                "question_id": qid,
+                "question": QUESTIONS[qid],
+                "repetition": rep,
+            }
             async with AsyncExitStack() as stack:
                 tools = []
                 for script, extra_env in servers:
-                    env = {**os.environ, "SLD_LOG": str(out / "tools.jsonl"),
-                           "SLD_RUN": f"{name}/{model}/{qid}/{rep}", **extra_env}
+                    env = {
+                        **os.environ,
+                        "SLD_LOG": str(out / "tools.jsonl"),
+                        "SLD_RUN": f"{name}/{model}/{qid}/{rep}",
+                        **extra_env,
+                    }
                     params = StdioServerParameters(command=sys.executable, args=[str(HERE / script)], env=env)
                     read, write = await stack.enter_async_context(stdio_client(params))
                     session = await stack.enter_async_context(ClientSession(read, write))
@@ -150,12 +162,11 @@ async def run_config(client, name, args, out: Path, limit: asyncio.Semaphore) ->
                 f.write(json.dumps(record, default=str) + "\n")
             print(f"[{name}/{model}] {qid} #{rep}: {record.get('error') or record['answer'][:100]!r}", flush=True)
 
-    await asyncio.gather(*(one(m, q, r) for m in args.models for q in args.questions
-                           for r in range(1, args.reps + 1)))
+    await asyncio.gather(*(one(m, q, r) for m in args.models for q in args.questions for r in range(1, args.reps + 1)))
 
 
 async def main(args) -> None:
-    out = HERE / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = HERE / "runs" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True)
     (out / "settings.json").write_text(json.dumps(vars(args), indent=2))
     client = anthropic.AsyncAnthropic()

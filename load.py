@@ -13,17 +13,14 @@ from pathlib import Path
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent / "data"))
-import generate  # noqa: E402
+import generate
 
 DSN = "postgresql://acme:acme@127.0.0.1:5433/acme"
 
 TABLES = {
-    "customers": "customer_id text primary key, name text, email text, "
-    "postcode text, city text, joined_on date",
-    "consent_events": "event_id text primary key, customer_id text, channel text, "
-    "granted boolean, recorded_on date",
-    "orders": "order_id text primary key, customer_id text, amount_eur numeric(10, 2), "
-    "ordered_on date",
+    "customers": "customer_id text primary key, name text, email text, postcode text, city text, joined_on date",
+    "consent_events": "event_id text primary key, customer_id text, channel text, granted boolean, recorded_on date",
+    "orders": "order_id text primary key, customer_id text, amount_eur numeric(10, 2), ordered_on date",
 }
 
 
@@ -65,9 +62,7 @@ def main(day: int) -> None:
             conn.execute(f"create table raw.{name} ({columns})")
             table = rows[name]
             fields = list(table[0])
-            with conn.cursor().copy(
-                f"copy raw.{name} ({', '.join(fields)}) from stdin"
-            ) as copy:
+            with conn.cursor().copy(f"copy raw.{name} ({', '.join(fields)}) from stdin") as copy:
                 for row in table:
                     copy.write_row([row[f] for f in fields])
             print(f"raw.{name}: {len(table)} rows")

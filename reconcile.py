@@ -56,8 +56,9 @@ def main() -> int:
         dv, bv = value(LAYERS["dbt"], d, where), value(LAYERS["bi"], b)
         same = abs(dv - bv) < 1e-6
         failed += not same
-        print(f"{d:<26}{b:<26}{dv:>12.4f}{bv:>12.4f}  {owner(dbt[d])} / {owner(bi[b])}"
-              f"  {'same' if same else 'DIFFERENT'}")
+        print(
+            f"{d:<26}{b:<26}{dv:>12.4f}{bv:>12.4f}  {owner(dbt[d])} / {owner(bi[b])}  {'same' if same else 'DIFFERENT'}"
+        )
     only = sorted(bi.keys() - dbt.keys() - {b for _, b, _ in pairs})
     if only:
         print(f"defined only in the bi layer: {', '.join(only)}")

@@ -78,8 +78,20 @@ async def grade(client: anthropic.AsyncAnthropic, record: dict, limit) -> dict:
             messages=[{"role": "user", "content": prompt}],
             output_format=Grade,
         )
-        keys = ("scenario", "config", "model", "question_id", "repetition", "served_model", "turns",
-                "tool_calls", "input_tokens", "output_tokens", "seconds", "error")
+        keys = (
+            "scenario",
+            "config",
+            "model",
+            "question_id",
+            "repetition",
+            "served_model",
+            "turns",
+            "tool_calls",
+            "input_tokens",
+            "output_tokens",
+            "seconds",
+            "error",
+        )
         return {k: record.get(k) for k in keys} | response.parsed_output.model_dump()
 
 

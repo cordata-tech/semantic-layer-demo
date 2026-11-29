@@ -1,0 +1,10 @@
+* @lhadhazy
+
+# The evidence two published posts cite: a change here changes what they claim.
+/runs/ @lhadhazy
+# The metric definitions every reference value comes from.
+/dbt/models/ @lhadhazy
+/dbt_bi/models/ @lhadhazy
+# The judges and their reference values decide every label the posts count.
+/grade.py @lhadhazy
+/grade_layers.py @lhadhazy

@@ -17,7 +17,7 @@ import os
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
@@ -36,7 +36,13 @@ _dimensions: dict[str, list[str]] = {}
 def _log(tool: str, **fields: object) -> None:
     path = os.environ.get("SLD_LOG")
     if path:
-        entry = {"at": datetime.now(timezone.utc).isoformat(), "run": os.environ.get("SLD_RUN"), "server": f"metrics:{PREFIX or DBT_DIR.name}", "tool": tool, **fields}
+        entry = {
+            "at": datetime.now(UTC).isoformat(),
+            "run": os.environ.get("SLD_RUN"),
+            "server": f"metrics:{PREFIX or DBT_DIR.name}",
+            "tool": tool,
+            **fields,
+        }
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, default=str) + "\n")
 
@@ -44,7 +50,7 @@ def _log(tool: str, **fields: object) -> None:
 def _mf(*args: str) -> subprocess.CompletedProcess[str]:
     # `mf query` takes --quiet to drop its progress spinner; `mf list` rejects it.
     quiet = ["--quiet"] if args[0] == "query" else []
-    return subprocess.run([MF, *args, *quiet], cwd=DBT_DIR, capture_output=True, text=True)
+    return subprocess.run([MF, *args, *quiet], cwd=DBT_DIR, capture_output=True, text=True, check=False)
 
 
 def _metric_dimensions(metric: str) -> list[str]:

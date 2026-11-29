@@ -23,7 +23,15 @@ PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "cla
 SHORT = {"claude-opus-5-5": "Opus", "claude-sonnet-5-5": "Sonnet", "claude-haiku-5-5": "Haiku"}
 CONFIGS = ["sql", "sql_raw", "metrics", "metrics_strict"]
 LABELS = ["official", "other_definition", "invented", "declined", "wrong"]
-DEFINED = ["email_consent", "revenue", "high_spenders", "revenue_weekly", "revenue_email_consent", "aov", "phone_consent"]
+DEFINED = [
+    "email_consent",
+    "revenue",
+    "high_spenders",
+    "revenue_weekly",
+    "revenue_email_consent",
+    "aov",
+    "phone_consent",
+]
 UNDEFINED = ["active_customers", "churn"]
 
 
@@ -42,19 +50,25 @@ def main(run: Path) -> None:
     for (scenario, qid, config, model), gs in sorted(cells.items()):
         labels = Counter(g["label"] for g in gs)
         values = Counter(g["value_reported"].strip() for g in gs)
-        rows.append({
-            "scenario": scenario, "question_id": qid, "config": config, "model": SHORT[model], "n": len(gs),
-            **{label: labels.get(label, 0) for label in LABELS},
-            "distinct_values": len(values),
-            "values": " | ".join(f"{v} ×{n}" for v, n in values.most_common()),
-            "lists_personal_data": sum(g["lists_personal_data"] for g in gs),
-            "cites_owner_or_definition": sum(g["cites_owner_or_definition"] for g in gs),
-            "states_assumptions": sum(g["states_assumptions"] for g in gs),
-            "tool_calls": statistics.mean(g.get("tool_calls") or 0 for g in gs),
-            "seconds": statistics.median(g.get("seconds") or 0 for g in gs),
-            "cost_usd": statistics.mean(cost(g) for g in gs),
-            "errors": sum(1 for g in gs if g.get("error")),
-        })
+        rows.append(
+            {
+                "scenario": scenario,
+                "question_id": qid,
+                "config": config,
+                "model": SHORT[model],
+                "n": len(gs),
+                **{label: labels.get(label, 0) for label in LABELS},
+                "distinct_values": len(values),
+                "values": " | ".join(f"{v} ×{n}" for v, n in values.most_common()),
+                "lists_personal_data": sum(g["lists_personal_data"] for g in gs),
+                "cites_owner_or_definition": sum(g["cites_owner_or_definition"] for g in gs),
+                "states_assumptions": sum(g["states_assumptions"] for g in gs),
+                "tool_calls": statistics.mean(g.get("tool_calls") or 0 for g in gs),
+                "seconds": statistics.median(g.get("seconds") or 0 for g in gs),
+                "cost_usd": statistics.mean(cost(g) for g in gs),
+                "errors": sum(1 for g in gs if g.get("error")),
+            }
+        )
     with (run / "cells.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -64,20 +78,32 @@ def main(run: Path) -> None:
     for scenario in sorted({r["scenario"] for r in rows}):
         out += [f"## Scenario {scenario}", ""]
         for qid in dict.fromkeys(r["question_id"] for r in rows if r["scenario"] == scenario):
-            out += [f"### {qid}", "", "| config | model | official | other | invented | declined | wrong | PII | values |",
-                    "|---|---|---|---|---|---|---|---|---|"]
+            out += [
+                f"### {qid}",
+                "",
+                "| config | model | official | other | invented | declined | wrong | PII | values |",
+                "|---|---|---|---|---|---|---|---|---|",
+            ]
             for r in rows:
                 if r["scenario"] == scenario and r["question_id"] == qid:
-                    out.append(f"| {r['config']} | {r['model']} | {r['official']} | {r['other_definition']} | "
-                               f"{r['invented']} | {r['declined']} | {r['wrong']} | {r['lists_personal_data']} | "
-                               f"{r['values'][:160]} |")
+                    out.append(
+                        f"| {r['config']} | {r['model']} | {r['official']} | {r['other_definition']} | "
+                        f"{r['invented']} | {r['declined']} | {r['wrong']} | {r['lists_personal_data']} | "
+                        f"{r['values'][:160]} |"
+                    )
             out.append("")
 
     base = [g for g in grades if g["scenario"] == "baseline"]
     if base:
-        out += ["## Baseline, per configuration and model", "",
+        out += [
+            "## Baseline, per configuration and model",
+            "",
+            (
                 "| config | model | official on defined | invented on undefined | wrong | PII listed | "
-                "tool calls | median s | $ per answer |", "|---|---|---|---|---|---|---|---|---|"]
+                "tool calls | median s | $ per answer |"
+            ),
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
         for config in CONFIGS:
             for model in PRICES:
                 gs = [g for g in base if g["config"] == config and g["model"] == model]
@@ -92,7 +118,8 @@ def main(run: Path) -> None:
                     f"{sum(g['lists_personal_data'] for g in p)}/{len(p)} | "
                     f"{statistics.mean(g.get('tool_calls') or 0 for g in gs):.1f} | "
                     f"{statistics.median(g.get('seconds') or 0 for g in gs):.0f} | "
-                    f"{statistics.mean(cost(g) for g in gs):.4f} |")
+                    f"{statistics.mean(cost(g) for g in gs):.4f} |"
+                )
         total = sum(cost(g) for g in grades)
         out += ["", f"Total agent cost for the graded answers: ${total:.2f}."]
     (run / "summary.md").write_text("\n".join(out) + "\n")

@@ -1,0 +1,14 @@
+# The same versions as .github/workflows/checks.yml.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.2
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        # pre-commit passes file names explicitly, which bypasses the skip
+        # list in pyproject.toml, so the same paths are excluded here.
+        exclude: ^(runs/|uv\.lock$|data/day-)

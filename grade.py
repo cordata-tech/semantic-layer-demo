@@ -55,8 +55,7 @@ def references(threshold_eur: int) -> dict[str, str]:
         customers = _one(conn, "select count(*) from analytics.crm_customers")[0]
         granted, recorded = _one(
             conn,
-            "select count(*) filter (where granted), count(*) "
-            "from analytics.crm_consent_state where channel = 'email'",
+            "select count(*) filter (where granted), count(*) from analytics.crm_consent_state where channel = 'email'",
         )
         phone = _one(conn, "select count(*) from analytics.crm_consent_state where channel = 'phone' and granted")[0]
         revenue, orders = _one(conn, "select sum(amount_eur), count(*) from analytics.billing_invoices")
@@ -139,8 +138,20 @@ async def grade(client: anthropic.AsyncAnthropic, record: dict, refs: dict[str, 
             messages=[{"role": "user", "content": prompt}],
             output_format=Grade,
         )
-        keys = ("scenario", "config", "model", "question_id", "repetition", "served_model", "turns",
-                "tool_calls", "input_tokens", "output_tokens", "seconds", "error")
+        keys = (
+            "scenario",
+            "config",
+            "model",
+            "question_id",
+            "repetition",
+            "served_model",
+            "turns",
+            "tool_calls",
+            "input_tokens",
+            "output_tokens",
+            "seconds",
+            "error",
+        )
         return {k: record.get(k) for k in keys} | response.parsed_output.model_dump()
 
 
