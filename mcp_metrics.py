@@ -3,9 +3,12 @@ ask the semantic layer.
 
 Two tools: list_metrics, which shows every metric with its definition, owner
 and the dimensions it can be grouped by, and query_metric, which asks
-MetricFlow for named metrics. The agent writes no SQL: MetricFlow generates it
-from the definitions in dbt/models/semantic_layer.yml, and the tool returns
-that SQL with the result, so where a number came from is part of the answer.
+MetricFlow for named metrics. MetricFlow generates the SQL from the
+definitions in dbt/models/semantic_layer.yml, and the tool returns that SQL
+with the result, so where a number came from is part of the answer. The one
+piece of SQL the agent writes is query_metric's optional `where` filter, which
+MetricFlow inserts into the generated query as raw text; that is why MetricFlow
+runs here as acme_reader, which can read the warehouse and change nothing.
 Every call is appended to the JSONL file named by SLD_LOG.
 """
 
@@ -28,6 +31,11 @@ MF = str(Path(sys.executable).parent / "mf")
 # servers' tool names apart, and the layer's name goes into each description.
 PREFIX = os.environ.get("SLD_TOOL_PREFIX", "")
 LAYER = os.environ.get("SLD_LAYER", "the semantic layer")
+# Both dbt profiles read the user and password from these variables and fall
+# back to acme, so dbt build keeps running as the owner. MetricFlow always
+# connects as the read-only role load.py creates, whatever the caller's
+# environment says.
+MF_ENV = {**os.environ, "SLD_DB_USER": "acme_reader", "SLD_DB_PASSWORD": "acme_reader"}
 
 server = MCPServer("acme-semantic-layer")
 _dimensions: dict[str, list[str]] = {}
@@ -50,7 +58,7 @@ def _log(tool: str, **fields: object) -> None:
 def _mf(*args: str) -> subprocess.CompletedProcess[str]:
     # `mf query` takes --quiet to drop its progress spinner; `mf list` rejects it.
     quiet = ["--quiet"] if args[0] == "query" else []
-    return subprocess.run([MF, *args, *quiet], cwd=DBT_DIR, capture_output=True, text=True, check=False)
+    return subprocess.run([MF, *args, *quiet], cwd=DBT_DIR, env=MF_ENV, capture_output=True, text=True, check=False)
 
 
 def _metric_dimensions(metric: str) -> list[str]:

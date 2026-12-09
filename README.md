@@ -4,6 +4,15 @@ A runnable comparison of LLM agents answering business questions in two ways:
 by writing SQL against a warehouse, and by asking a semantic layer for named
 metrics.
 
+[Part 1 of a two-part post on cordata.tech, 600 runs](https://cordata.tech/en/blog/agent-semantic-layer-metricflow)
+(2026-12-15), compares the SQL and semantic-layer configurations; part 2, on
+2026-12-17, gives the agents two semantic layers that disagree.
+
+Every message, tool call and grade behind those posts is in [runs/](runs/) as
+JSONL files, so anyone can check the results by reading them, without Docker,
+an API key or any spending; the sections below say which directory holds which
+set.
+
 Three Claude models (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`,
 all at effort `high`) answer the same ten questions for a fictitious company,
 ACME Finanz GmbH, in four configurations. The system prompt, the questions and
@@ -79,15 +88,8 @@ at once, with tools prefixed `dbt_` and `bi_`;
 [reconcile.py](reconcile.py) compares every metric both layers define and exits
 1 on a difference; with [reconcile-mapping.json](reconcile-mapping.json) it also
 compares `consent_rate` with `email_reach`, which a comparison by name cannot
-pair.
-
-```bash
-(cd dbt_bi && uv run dbt build --profiles-dir .)
-uv run --env-file .env python ask.py --reps 5 --configs two_layers two_layers_strict \
-  --questions high_spenders email_consent active_customers revenue --scenario two-layers
-uv run --env-file .env python grade_layers.py runs/<stamp>
-uv run python reconcile.py reconcile-mapping.json
-```
+pair. The commands for these runs are at the end of
+[Running it](#running-it).
 
 The first, smaller test (one model, three questions, three configurations, 27
 runs) is in [runs/20261129T091811Z](runs/20261129T091811Z) and
@@ -95,12 +97,14 @@ runs) is in [runs/20261129T091811Z](runs/20261129T091811Z) and
 
 ## Running it
 
-Needs Docker, [uv](https://docs.astral.sh/uv/) and an Anthropic API key. The
-full baseline cost $17.71 in agent tokens at list prices, plus the grading.
+Needs Docker, [uv](https://docs.astral.sh/uv/) and an Anthropic API key. Only
+`ask.py`, `grade.py` and `grade_layers.py` call the API; the full baseline cost
+$17.71 in agent tokens at list prices, plus the grading. Besides the data,
+`load.py` creates the read-only roles the agents' tools connect as.
 
 ```bash
 docker compose up -d --wait
-uv run python load.py 14                     # ACME's raw data for day 14, and the legacy schema
+uv run python load.py 14                     # ACME's raw data for day 14, the legacy schema and the read-only roles
 (cd dbt && uv run dbt build --profiles-dir . && uv run mf validate-configs)
 echo "ANTHROPIC_API_KEY=..." > .env          # ignored by git
 uv run --env-file .env python ask.py --reps 5
@@ -112,6 +116,20 @@ For the definition change, set the threshold to 500 in
 `dbt/models/crm_customer_segments.sql` and the two descriptions in
 `semantic_layer.yml`, rebuild, and run
 `ask.py --reps 3 --questions high_spenders pii_emails --scenario threshold-500`.
+
+For the two semantic layers, with the warehouse loaded as above:
+
+```bash
+(cd dbt_bi && uv run dbt build --profiles-dir .)
+uv run --env-file .env python ask.py --reps 5 --configs two_layers two_layers_strict \
+  --questions high_spenders email_consent active_customers revenue --scenario two-layers
+uv run --env-file .env python grade_layers.py runs/<stamp>
+uv run python reconcile.py reconcile-mapping.json
+```
+
+`docker compose down -v` stops the warehouse and deletes its data; the next
+`docker compose up` starts from an empty database, so `load.py` and both
+`dbt build` steps run again before anything else.
 
 ## Versions
 
@@ -126,3 +144,19 @@ rest.
 Everything in them is fictitious.
 
 Apache License 2.0.
+
+## Reporting problems and contributing
+
+[SECURITY.md](SECURITY.md) says how to report a vulnerability privately and
+what the agents' tools can reach. The current code connects configuration `sql`
+and MetricFlow as `acme_reader`, a role that can read the warehouse and change
+nothing; the runs in `runs/` were made with both connected as `acme`, the user
+`compose.yaml` creates. A bug goes in an issue, through the bug-report form.
+
+Contributions arrive as pull requests. Every commit in one carries a sign-off
+under the [Developer Certificate of Origin](https://developercertificate.org)
+(`git commit -s`), which the `DCO` check verifies, and
+[AGENTS.md](AGENTS.md) lists the checks to run and the paths to ask about
+before changing them. Saying that a coding agent helped is welcome and not
+required. Everyone taking part follows the
+[code of conduct](CODE_OF_CONDUCT.md).

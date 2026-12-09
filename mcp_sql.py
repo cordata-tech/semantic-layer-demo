@@ -4,9 +4,10 @@ warehouse with SQL.
 Two tools: list_tables, which shows every table and column the connecting role
 can read in the raw, legacy and analytics schemas, and run_sql, which runs one
 read-only query. This is what an assistant gets when it is pointed at the
-warehouse directly. SLD_DSN names the role: the default `acme` reads all three
-schemas, the curated dbt models included; `acme_raw` reads the raw and legacy
-tables only, and Postgres itself refuses it the rest. Every call is appended to the JSONL
+warehouse directly. SLD_DSN names the role, and both roles load.py creates can
+read and nothing else: the default `acme_reader` reads all three schemas, the
+curated dbt models included; `acme_raw` reads the raw and legacy tables only,
+and Postgres itself refuses it the rest. Every call is appended to the JSONL
 file named by SLD_LOG.
 """
 
@@ -19,7 +20,7 @@ from datetime import UTC, datetime
 import psycopg
 from mcp.server.mcpserver import MCPServer
 
-DSN = os.environ.get("SLD_DSN", "postgresql://acme:acme@127.0.0.1:5433/acme")
+DSN = os.environ.get("SLD_DSN", "postgresql://acme_reader:acme_reader@127.0.0.1:5433/acme")
 MAX_ROWS = 200
 
 server = MCPServer("acme-warehouse-sql")

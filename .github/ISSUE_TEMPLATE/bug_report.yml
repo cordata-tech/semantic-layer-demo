@@ -1,0 +1,69 @@
+name: Bug report
+description: A script failed, a semantic layer did not build, or a number in the runs or the posts looks wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A report that a number the posts cite does not follow from the run logs
+        is the most useful kind this repository can get: say which run directory, question
+        and configuration, and what you expected.
+
+        **Never paste an API key.** Check any log or output you include for `sk-ant` before
+        submitting. A security problem goes to a private advisory instead — see SECURITY.md.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - A number in a post, a summary or a grade does not match the run logs
+        - The judge gave a label the answer does not support
+        - A script (load.py, ask.py, grade.py, analyze.py, reconcile.py) failed or printed something wrong
+        - dbt build or mf validate-configs failed for dbt/ or dbt_bi/
+        - The warehouse container or the setup in the README did not work
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The output of `git rev-parse --short HEAD`.
+      placeholder: df78b48
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      description: Paths may be shortened; keep every option. Leave out anything from `.env`.
+      render: shell
+      placeholder: uv run --env-file .env python ask.py --reps 1 --configs sql --questions revenue
+    validations:
+      required: true
+
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what you expected instead
+      description: The output or the error, and what it should have been. For a number, name the run directory under runs/, the question and the configuration.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Python, uv, Docker and operating system
+      placeholder: Python 3.12, uv 0.9, Docker 28 on macOS 15
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Did a coding agent help find or write this up? (optional)
+      description: Welcome either way; it tells us how to read the report.
+      options:
+        - "No"
+        - "Yes"

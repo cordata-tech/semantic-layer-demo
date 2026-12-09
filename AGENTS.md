@@ -12,7 +12,10 @@ evidence those posts cite, so most rules below protect that evidence.
 
 The owner commits to `main` directly. Every commit is signed and authored as
 the owner. Outside contributions arrive as pull requests once the repository is
-public, and the person opening one answers for every line in it, whether an
+public. Every commit in a pull request carries a sign-off under
+the Developer Certificate of Origin (https://developercertificate.org), which
+`git commit -s` adds and the `DCO` workflow checks against the commit's author.
+The person opening a pull request answers for every line in it, whether an
 agent helped or not; saying that an agent helped is welcome and not required.
 
 ## Checks
@@ -57,9 +60,11 @@ semantic layers must also build and validate:
   checked the same way before it is committed.
 - **Never edit a run log by hand.** A wrong result is fixed by changing the
   code and running again, and the old directory is removed or kept as it was.
-- **Never give an agent's MCP server a write path.** `mcp_sql.py` sets each
-  transaction read-only and `mcp_metrics.py` only calls `mf query` and
-  `mf list`; `SECURITY.md` says where the first of those stops.
+- **Never give an agent's MCP server a write path.** Both servers connect as a
+  role `load.py` grants `SELECT` and nothing else: `acme_reader`, or `acme_raw`
+  for `sql_raw`. `mcp_sql.py` also sets each transaction read-only, and
+  `mcp_metrics.py` only calls `mf query` and `mf list`. Never point either
+  server at `acme`; `SECURITY.md` says what a `where` filter can still read.
 - **Never run the agents without asking.** Every run spends real API money:
   the 600-run baseline cost $17.71 in agent tokens at list price, plus grading.
 
@@ -79,7 +84,7 @@ semantic layers must also build and validate:
 
 | Path | What it holds |
 |---|---|
-| `load.py`, `data/generate.py` | ACME's fictitious raw data and the `legacy` schema of traps |
+| `load.py`, `data/generate.py` | ACME's fictitious raw data, the `legacy` schema of traps, and the read-only roles the agents' tools connect as |
 | `dbt/` | the curated models and the data team's semantic layer |
 | `dbt_bi/` | the second semantic layer, standing for a BI tool's, kept by marketing |
 | `mcp_sql.py`, `mcp_metrics.py` | the MCP servers the agents use |

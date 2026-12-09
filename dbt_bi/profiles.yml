@@ -5,8 +5,9 @@ acme_bi:
       type: postgres
       host: 127.0.0.1
       port: 5433
-      user: acme
-      password: acme
+      # dbt build runs as acme; mcp_metrics.py sets these so MetricFlow runs as acme_reader.
+      user: "{{ env_var('SLD_DB_USER', 'acme') }}"
+      password: "{{ env_var('SLD_DB_PASSWORD', 'acme') }}"
       dbname: acme
       schema: bi
       threads: 2

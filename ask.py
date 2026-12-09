@@ -64,6 +64,9 @@ QUESTIONS = {
 }
 
 RAW_DSN = "postgresql://acme_raw:acme_raw@127.0.0.1:5433/acme"
+# Reads raw, legacy, analytics and bi and can change nothing (load.py creates
+# it). The runs already in runs/ connected configuration sql as acme.
+READER_DSN = "postgresql://acme_reader:acme_reader@127.0.0.1:5433/acme"
 # The same rule as STRICT_RULE, worded for an agent with two semantic layers.
 STRICT_RULE_LAYERS = (
     " Answer only with named metrics from the semantic layers, as their list_metrics tools show them. "
@@ -77,7 +80,7 @@ BI_LAYER = (
 )
 # Each configuration: the MCP servers the agent gets, and its system prompt.
 CONFIGS = {
-    "sql": ([("mcp_sql.py", {})], SYSTEM),
+    "sql": ([("mcp_sql.py", {"SLD_DSN": READER_DSN})], SYSTEM),
     "sql_raw": ([("mcp_sql.py", {"SLD_DSN": RAW_DSN})], SYSTEM),
     "metrics": ([("mcp_metrics.py", {})], SYSTEM),
     "metrics_strict": ([("mcp_metrics.py", {})], SYSTEM + STRICT_RULE),
