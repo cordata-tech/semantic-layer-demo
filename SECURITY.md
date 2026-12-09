@@ -41,6 +41,10 @@ fictitious data, and it is not built to be pointed at a real warehouse.
   model, and cannot change any of them. That reach is a known limit of the
   `metrics` configurations. The runs already in `runs/` ran MetricFlow as
   `acme`.
+- **`scripts/verify_reader_role.sh` checks the three points above** against a
+  running warehouse, with no API call: the reads that must work, the writes
+  that must be refused, MetricFlow as `acme_reader`, and the filter's read
+  access to a table the semantic layer does not model.
 - **The agents call Anthropic's API** with the key in `.env`, which is
   git-ignored, and the run logs in `runs/` hold every message and tool result
   but no key.

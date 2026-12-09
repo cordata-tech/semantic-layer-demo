@@ -92,4 +92,5 @@ semantic layers must also build and validate:
 | `grade.py`, `grade_layers.py` | the judge for part 1 and for the two-layer runs |
 | `analyze.py` | summary tables and `cells.csv` for a graded run |
 | `reconcile.py`, `reconcile-mapping.json` | compares the metrics both layers define |
+| `scripts/` | checks that need a running warehouse and no API call: `verify_reader_role.sh` for what the agents' roles can reach, `check_references.py` for the reference values the posts cite |
 | `runs/` | every message, tool call and grade |
