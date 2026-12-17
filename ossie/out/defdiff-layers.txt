@@ -1,0 +1,55 @@
+===== dbt/ vs dbt_bi/, apache converter
+  metric customers: expression: 'COUNT(DISTINCT customers.customer_count)' vs 'COUNT(DISTINCT customer_value.customer_count)'
+  metric customers: owner: crm vs marketing
+  metric customers: description: 'Number of distinct customers.' vs 'Number of customers.'
+  metric high_spend_customers: expression: "COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)" vs "COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)"
+  metric high_spend_customers: owner: finance vs marketing
+  metric high_spend_customers: description: 'Customers in spend band "high", at least 100 EUR invoiced in total.' vs 'Customers in spend band "high", at least 500 EUR invoiced in total.'
+  metric high_spend_share: expression: "(COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)) / NULLIF(COUNT(DISTINCT customers.customer_count), 0)" vs "(COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)"
+  metric high_spend_share: owner: finance vs marketing
+  metric high_spend_share: description: 'High-spend customers as a share of all customers.' vs 'High-spend customers (at least 500 EUR invoiced) as a share of all customers.'
+  metric revenue_eur: expression: 'SUM(invoices.invoiced_eur)' vs 'SUM(invoices.revenue)'
+  metric revenue_eur: description: 'Total invoiced amount in EUR, from billing_invoices.' vs "Total invoiced revenue in EUR. Copied from finance's definition."
+  metric consent_rate ~ email_reach (mapped): expression: '(SUM(case when granted then 1 else 0 end)) / NULLIF(SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END), 0)' vs '(COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)'
+  metric consent_rate ~ email_reach (mapped): owner: data-protection vs marketing
+  metric consent_rate ~ email_reach (mapped): description: 'Share of customers who have granted consent on a channel, among those who recorded a current choice on it. Group by consent_choice__channel.' vs 'Customers whose current email consent is granted, as a share of all customers.'
+  metric average_order_value_eur: only in the first
+  metric choices_recorded_metric: only in the first
+  metric consents_granted_metric: only in the first
+  metric invoices: only in the first
+  metric active_customers: only in the second
+  metric email_reachable_customers: only in the second
+  dataset invoices: source '"acme"."analytics"."billing_invoices"' vs '"acme"."bi"."bi_invoices"'
+  field invoices.invoice_count: only in the first
+  field invoices.invoiced_eur: only in the first
+  field invoices.revenue: only in the second
+  dataset consent_choices: only in the first
+  dataset customer_email_consent: only in the first
+  dataset customer_segments: only in the first
+  dataset customer_value: only in the second
+  dataset customers: only in the first
+===== dbt/ vs dbt_bi/, dbt-core osi_document.json
+  metric customers: expression: 'COUNT(DISTINCT customers.customer_id)' vs 'COUNT(DISTINCT customer_value.customer_id)'
+  metric customers: description: 'Number of distinct customers.' vs 'Number of customers.'
+  metric high_spend_customers: expression: "COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_id END)" vs "COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customer_value.customer_id END)"
+  metric high_spend_customers: description: 'Customers in spend band "high", at least 100 EUR invoiced in total.' vs 'Customers in spend band "high", at least 500 EUR invoiced in total.'
+  metric high_spend_share: expression: "(COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_id END)) / (COUNT(DISTINCT customers.customer_id))" vs "(COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customer_value.customer_id END)) / (COUNT(DISTINCT customer_value.customer_id))"
+  metric high_spend_share: description: 'High-spend customers as a share of all customers.' vs 'High-spend customers (at least 500 EUR invoiced) as a share of all customers.'
+  metric revenue_eur: description: 'Total invoiced amount in EUR, from billing_invoices.' vs "Total invoiced revenue in EUR. Copied from finance's definition."
+  metric consent_rate ~ email_reach (mapped): expression: '(SUM(case when granted then 1 else 0 end)) / (SUM(CASE WHEN consent_choices.customer_id IS NOT NULL THEN 1 ELSE 0 END))' vs '(COUNT(DISTINCT CASE WHEN customer__email_reachable = true THEN customer_value.customer_id END)) / (COUNT(DISTINCT customer_value.customer_id))'
+  metric consent_rate ~ email_reach (mapped): description: 'Share of customers who have granted consent on a channel, among those who recorded a current choice on it. Group by consent_choice__channel.' vs 'Customers whose current email consent is granted, as a share of all customers.'
+  metric average_order_value_eur: only in the first
+  metric choices_recorded_metric: only in the first
+  metric consents_granted_metric: only in the first
+  metric invoices: only in the first
+  metric active_customers: only in the second
+  metric email_reachable_customers: only in the second
+  dataset invoices: source '"acme"."analytics"."billing_invoices"' vs '"acme"."bi"."bi_invoices"'
+  field invoices.invoice_count: only in the first
+  field invoices.invoiced_eur: only in the first
+  field invoices.revenue: only in the second
+  dataset consent_choices: only in the first
+  dataset customer_email_consent: only in the first
+  dataset customer_segments: only in the first
+  dataset customer_value: only in the second
+  dataset customers: only in the first

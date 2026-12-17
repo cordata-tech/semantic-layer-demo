@@ -1,0 +1,13 @@
+# Metric view: demo.acme.invoices
+version: '1.1'
+source: '"acme"."bi"."bi_invoices"'
+comment: Invoiced orders, one row each.
+dimensions:
+- name: invoice
+  expr: order_id
+- name: customer
+  expr: customer_id
+- name: ordered_on
+  expr: ordered_on
+- name: revenue
+  expr: amount_eur

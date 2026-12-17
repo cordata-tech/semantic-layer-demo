@@ -1,0 +1,216 @@
+{
+  "name": "acme_dbt_bi",
+  "compatibilityLevel": 1702,
+  "model": {
+    "tables": [
+      {
+        "name": "customer_value",
+        "columns": [
+          {
+            "name": "customer",
+            "sourceColumn": "customer_id",
+            "isKey": true
+          },
+          {
+            "name": "joined_on",
+            "sourceColumn": "joined_on"
+          },
+          {
+            "name": "spend_band",
+            "sourceColumn": "spend_band"
+          },
+          {
+            "name": "is_active",
+            "sourceColumn": "is_active"
+          },
+          {
+            "name": "email_reachable",
+            "sourceColumn": "email_reachable"
+          },
+          {
+            "name": "customer_count",
+            "sourceColumn": "customer_id"
+          }
+        ],
+        "description": "Every customer with marketing's spend band, activity flag and email reach.",
+        "partitions": [
+          {
+            "name": "customer_value",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "bi_customer_value",
+              "schemaName": "bi",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "revenue_eur",
+            "expression": "SUM('invoices'[revenue])",
+            "description": "Total invoiced revenue in EUR. Copied from finance's definition.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "SUM(invoices.revenue)"
+              }
+            ]
+          },
+          {
+            "name": "customers",
+            "expression": "DISTINCTCOUNTNOBLANK('customer_value'[customer_count])",
+            "description": "Number of customers.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "COUNT(DISTINCT customer_value.customer_count)"
+              }
+            ]
+          },
+          {
+            "name": "high_spend_customers",
+            "expression": "BLANK()",
+            "description": "Customers in spend band \"high\", at least 500 EUR invoiced in total.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)"
+              }
+            ]
+          },
+          {
+            "name": "high_spend_share",
+            "expression": "BLANK()",
+            "description": "High-spend customers (at least 500 EUR invoiced) as a share of all customers.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "(COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)"
+              }
+            ]
+          },
+          {
+            "name": "active_customers",
+            "expression": "BLANK()",
+            "description": "Customers with at least three invoiced orders.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "COUNT(DISTINCT CASE WHEN customer_value.is_active = true THEN customer_value.customer_count END)"
+              }
+            ]
+          },
+          {
+            "name": "email_reachable_customers",
+            "expression": "BLANK()",
+            "description": "Customers whose current email consent is granted.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)"
+              }
+            ]
+          },
+          {
+            "name": "email_reach",
+            "expression": "BLANK()",
+            "description": "Customers whose current email consent is granted, as a share of all customers.",
+            "annotations": [
+              {
+                "name": "OssieExpressionDialect",
+                "value": "OSSIE_SQL_2026"
+              },
+              {
+                "name": "OssieExpression",
+                "value": "(COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "invoices",
+        "columns": [
+          {
+            "name": "invoice",
+            "sourceColumn": "order_id",
+            "isKey": true
+          },
+          {
+            "name": "customer",
+            "sourceColumn": "customer_id"
+          },
+          {
+            "name": "ordered_on",
+            "sourceColumn": "ordered_on"
+          },
+          {
+            "name": "revenue",
+            "sourceColumn": "amount_eur"
+          }
+        ],
+        "description": "Invoiced orders, one row each.",
+        "partitions": [
+          {
+            "name": "invoices",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "bi_invoices",
+              "schemaName": "bi",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000000\")",
+          "in",
+          "    Source"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "invoices__customer_value__customer",
+        "fromTable": "invoices",
+        "fromColumn": "customer",
+        "toTable": "customer_value",
+        "toColumn": "customer"
+      }
+    ],
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3"
+  }
+}

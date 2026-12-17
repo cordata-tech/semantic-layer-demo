@@ -1,0 +1,2 @@
+Written to out/dbt_bi/back.semantic_manifest.json
+Written to out/dbt_bi/back.ossie.yaml

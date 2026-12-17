@@ -1,0 +1,281 @@
+version: 0.3.0.dev0
+name: acme_dbt
+datasets:
+- name: customers
+  source: '"acme"."analytics"."crm_customers"'
+  primary_key:
+  - customer
+  description: Every customer of ACME Finanz GmbH, one row each.
+  fields:
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: joined_on
+    expression:
+      sql: joined_on
+    dimension:
+      is_time: true
+  - name: city
+    expression:
+      sql: city
+    dimension:
+      is_time: false
+  - name: customer_count
+    expression:
+      sql: customer_id
+    dimension:
+      is_time: false
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      defaults:
+        agg_time_dimension: joined_on
+- name: invoices
+  source: '"acme"."analytics"."billing_invoices"'
+  primary_key:
+  - invoice
+  description: Invoiced orders, one row each, for customers ACME knows.
+  fields:
+  - name: invoice
+    expression:
+      sql: order_id
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: ordered_on
+    expression:
+      sql: ordered_on
+    dimension:
+      is_time: true
+  - name: invoiced_eur
+    expression:
+      sql: amount_eur
+    dimension:
+      is_time: false
+  - name: invoice_count
+    expression:
+      sql: CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END
+    dimension:
+      is_time: false
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      defaults:
+        agg_time_dimension: ordered_on
+- name: consent_choices
+  source: '"acme"."analytics"."crm_consent_state"'
+  primary_key:
+  - consent_choice
+  description: 'Each customer''s current consent choice per channel: the latest event,
+    by recorded_on and then event_id, as crm_consent_state keeps it. A customer who
+    never recorded a choice on a channel has no row for it.
+
+    '
+  fields:
+  - name: consent_choice
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id || '-' || channel
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: channel
+    expression:
+      sql: channel
+    dimension:
+      is_time: false
+  - name: recorded_on
+    expression:
+      sql: recorded_on
+    dimension:
+      is_time: true
+  - name: choices_recorded
+    expression:
+      sql: CASE WHEN customer_id IS NOT NULL THEN 1 ELSE 0 END
+    dimension:
+      is_time: false
+  - name: consents_granted
+    expression:
+      sql: case when granted then 1 else 0 end
+    dimension:
+      is_time: false
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      defaults:
+        agg_time_dimension: recorded_on
+- name: customer_email_consent
+  source: '"acme"."analytics"."crm_email_consent"'
+  primary_key:
+  - customer
+  description: 'Each customer''s current email consent, true or false. A customer
+    who never recorded an email choice counts as not consenting.
+
+    '
+  fields:
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: email_consent
+    expression:
+      sql: email_consent
+    dimension:
+      is_time: false
+- name: customer_segments
+  source: '"acme"."analytics"."crm_customer_segments"'
+  primary_key:
+  - customer
+  description: 'Each customer''s spend band. "high" means at least 100 EUR invoiced
+    in total, as crm_customer_segments defines it.
+
+    '
+  fields:
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: spend_band
+    expression:
+      sql: spend_band
+    dimension:
+      is_time: false
+relationships:
+- name: invoices__customers__customer
+  from: invoices
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: consent_choices__customers__customer
+  from: consent_choices
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: customer_email_consent__customers__customer
+  from: customer_email_consent
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  cardinality: OneToOne
+- name: customer_segments__customers__customer
+  from: customer_segments
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  cardinality: OneToOne
+- name: invoices__customer_email_consent__customer
+  from: invoices
+  to: customer_email_consent
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: invoices__customer_segments__customer
+  from: invoices
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: consent_choices__customer_email_consent__customer
+  from: consent_choices
+  to: customer_email_consent
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: consent_choices__customer_segments__customer
+  from: consent_choices
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+- name: customer_email_consent__customer_segments__customer
+  from: customer_email_consent
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  cardinality: OneToOne
+metrics:
+- name: revenue_eur
+  expression:
+    sql: SUM(invoices.invoiced_eur)
+  description: Total invoiced amount in EUR, from billing_invoices.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: finance
+- name: customers
+  expression:
+    sql: COUNT(DISTINCT customers.customer)
+  description: Number of distinct customers.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: crm
+- name: choices_recorded_metric
+  expression:
+    nonportable_dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(CASE WHEN NOT customer_id IS NULL THEN 1 ELSE 0 END)
+  description: Customers with a current choice on a channel, granted or not.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: data-protection
+- name: invoices
+  expression:
+    nonportable_dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END)
+  description: Number of invoiced orders.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: finance
+- name: average_order_value_eur
+  expression:
+    nonportable_dialects:
+    - dialect: ANSI_SQL
+      expression: (SUM(invoices.invoiced_eur)) / NULLIF(SUM(CASE WHEN NOT order_id
+        IS NULL THEN 1 ELSE 0 END), 0)
+  description: Revenue divided by the number of invoiced orders.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: finance
+        ossie:
+          generated_ratio_helpers:
+            version: 2
+            names:
+            - average_order_value_eur_numerator
+            - average_order_value_eur_denominator
+            signature: e161c0d50e9be1540d4fe415ecfeccb57263007c714daa1816c85d18a9339c29
+nonportable_extensions:
+- vendor_name: DBT
+  data:
+    time_spines:
+    - node_relation:
+        alias: metricflow_time_spine
+        schema_name: analytics
+        database: acme
+        relation_name: '"acme"."analytics"."metricflow_time_spine"'
+      primary_column:
+        name: date_day
+        time_granularity: day
+      custom_granularities: []

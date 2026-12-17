@@ -1,0 +1,19 @@
+converter: dbt
+  [PORTABLE (tag preserved)] metric revenue_eur  -- returned as OSSIE_SQL_2026
+  [REWRITTEN] metric customers  -- review: normalized trees differ; returned 'COUNT(DISTINCT customer_value.customer)'
+  [REWRITTEN] metric high_spend_customers  -- review: normalized trees differ; returned "COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)"
+  [REWRITTEN] metric high_spend_share  -- review: normalized trees differ; returned "(COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END))/ NULLIF(COUNT(DISTINCT customer_value.customer),0)"
+  [REWRITTEN] metric active_customers  -- review: normalized trees differ; returned 'COUNT(DISTINCT CASE WHEN is_active = TRUE THEN customer_id END)'
+  [REWRITTEN] metric email_reachable_customers  -- review: normalized trees differ; returned 'COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)'
+  [REWRITTEN] metric email_reach  -- review: normalized trees differ; returned '(COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END))/ NULLIF(COUNT(DISTINCT customer_value.customer),0)'
+  [PORTABLE (tag preserved)] field customer_value.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_value.joined_on  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_value.spend_band  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_value.is_active  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_value.email_reachable  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_value.customer_count  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.invoice  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.ordered_on  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.revenue  -- returned as OSSIE_SQL_2026
+summary: PORTABLE=11, REWRITTEN=6

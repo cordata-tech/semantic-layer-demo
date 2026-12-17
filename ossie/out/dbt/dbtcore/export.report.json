@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "direction": "export",
+  "entries": [
+    {
+      "kind": "model",
+      "source_path": "/semantic_model/0",
+      "status": "translated",
+      "name": "semantic_model"
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/semantic_model/0/datasets/0",
+      "status": "translated",
+      "name": "customers",
+      "target_name": "customers"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/0/fields/0",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "customers"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/0/fields/1",
+      "status": "translated",
+      "name": "joined_on",
+      "target_name": "joined_on",
+      "target_dataset": "customers"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/0/fields/2",
+      "status": "translated",
+      "name": "city",
+      "target_name": "city",
+      "target_dataset": "customers"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/0/fields/3",
+      "status": "translated",
+      "name": "customer_count",
+      "target_name": "customer_count",
+      "target_dataset": "customers"
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/semantic_model/0/datasets/1",
+      "status": "translated",
+      "name": "invoices",
+      "target_name": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/1/fields/0",
+      "status": "translated",
+      "name": "invoice",
+      "target_name": "invoice",
+      "target_dataset": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/1/fields/1",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/1/fields/2",
+      "status": "translated",
+      "name": "ordered_on",
+      "target_name": "ordered_on",
+      "target_dataset": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/1/fields/3",
+      "status": "translated",
+      "name": "invoiced_eur",
+      "target_name": "invoiced_eur",
+      "target_dataset": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/1/fields/4",
+      "status": "placeholder",
+      "name": "invoice_count",
+      "target_name": "invoice_count",
+      "target_dataset": "invoices",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/semantic_model/0/datasets/2",
+      "status": "translated",
+      "name": "consent_choices",
+      "target_name": "consent_choices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/0",
+      "status": "translated",
+      "name": "consent_choice",
+      "target_name": "consent_choice",
+      "target_dataset": "consent_choices",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/1",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "consent_choices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/2",
+      "status": "translated",
+      "name": "channel",
+      "target_name": "channel",
+      "target_dataset": "consent_choices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/3",
+      "status": "translated",
+      "name": "recorded_on",
+      "target_name": "recorded_on",
+      "target_dataset": "consent_choices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/4",
+      "status": "placeholder",
+      "name": "choices_recorded",
+      "target_name": "choices_recorded",
+      "target_dataset": "consent_choices",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/2/fields/5",
+      "status": "placeholder",
+      "name": "consents_granted",
+      "target_name": "consents_granted",
+      "target_dataset": "consent_choices",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/semantic_model/0/datasets/3",
+      "status": "translated",
+      "name": "customer_email_consent",
+      "target_name": "customer_email_consent"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/3/fields/0",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "customer_email_consent"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/3/fields/1",
+      "status": "translated",
+      "name": "email_consent",
+      "target_name": "email_consent",
+      "target_dataset": "customer_email_consent"
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/semantic_model/0/datasets/4",
+      "status": "translated",
+      "name": "customer_segments",
+      "target_name": "customer_segments"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/4/fields/0",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "customer_segments"
+    },
+    {
+      "kind": "field",
+      "source_path": "/semantic_model/0/datasets/4/fields/1",
+      "status": "translated",
+      "name": "spend_band",
+      "target_name": "spend_band",
+      "target_dataset": "customer_segments"
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/0",
+      "status": "translated",
+      "name": "revenue_eur",
+      "target_name": "revenue_eur",
+      "target_dataset": "customers",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/1",
+      "status": "placeholder",
+      "name": "customers",
+      "target_name": "customers",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/2",
+      "status": "placeholder",
+      "name": "consent_rate",
+      "target_name": "consent_rate",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/3",
+      "status": "placeholder",
+      "name": "consents_granted_metric",
+      "target_name": "consents_granted_metric",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/4",
+      "status": "placeholder",
+      "name": "choices_recorded_metric",
+      "target_name": "choices_recorded_metric",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/5",
+      "status": "placeholder",
+      "name": "invoices",
+      "target_name": "invoices",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/6",
+      "status": "placeholder",
+      "name": "average_order_value_eur",
+      "target_name": "average_order_value_eur",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/7",
+      "status": "placeholder",
+      "name": "high_spend_share",
+      "target_name": "high_spend_share",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/semantic_model/0/metrics/8",
+      "status": "placeholder",
+      "name": "high_spend_customers",
+      "target_name": "high_spend_customers",
+      "target_dataset": "customers",
+      "reason": "unsupported_expression",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "OssieExpressionDialect",
+        "OssieExpression"
+      ]
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/0",
+      "status": "dropped",
+      "name": "invoices__customers__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/1",
+      "status": "dropped",
+      "name": "consent_choices__customers__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/2",
+      "status": "dropped",
+      "name": "customer_email_consent__customers__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/3",
+      "status": "dropped",
+      "name": "customer_segments__customers__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/4",
+      "status": "dropped",
+      "name": "consent_choices__invoices__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/5",
+      "status": "dropped",
+      "name": "invoices__customer_email_consent__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/6",
+      "status": "dropped",
+      "name": "invoices__customer_segments__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/7",
+      "status": "dropped",
+      "name": "consent_choices__customer_email_consent__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/8",
+      "status": "dropped",
+      "name": "consent_choices__customer_segments__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/semantic_model/0/relationships/9",
+      "status": "dropped",
+      "name": "customer_email_consent__customer_segments__customer",
+      "reason": "missing_endpoint"
+    },
+    {
+      "kind": "source",
+      "source_path": "/semantic_model/0",
+      "status": "placeholder",
+      "name": "DatabaseQuery",
+      "reason": "missing_source_ids",
+      "missing_ids": [
+        "workspaceId",
+        "itemId"
+      ]
+    }
+  ],
+  "warnings": [
+    "[document] legacy root 'dialects' declaration is discarded during migration",
+    "[dataset 'invoices' field 'invoice_count'] a 'ANSI_SQL' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[dataset 'consent_choices' field 'choices_recorded'] a 'ANSI_SQL' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[dataset 'consent_choices' field 'consents_granted'] a 'ANSI_SQL' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'revenue_eur'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'customers'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'customers'] a 'ANSI_SQL' expression could not be translated to DAX (column 'customers.customer_id' does not resolve to exactly one dataset field), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'consent_rate'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'consent_rate'] a 'ANSI_SQL' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'consents_granted_metric'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'consents_granted_metric'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'choices_recorded_metric'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'choices_recorded_metric'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'invoices'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'invoices'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'average_order_value_eur'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'average_order_value_eur'] a 'ANSI_SQL' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'high_spend_share'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'high_spend_share'] a 'ANSI_SQL' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[metric 'high_spend_customers'] no home table recorded; the measure is placed on 'customers'",
+    "[metric 'high_spend_customers'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.",
+    "[relationship 'invoices__customers__customer'] column 'invoices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'consent_choices__customers__customer'] column 'consent_choices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'customer_email_consent__customers__customer'] column 'customer_email_consent'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'customer_segments__customers__customer'] column 'customer_segments'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'consent_choices__invoices__customer'] column 'consent_choices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'invoices__customer_email_consent__customer'] column 'invoices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'invoices__customer_segments__customer'] column 'invoices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'consent_choices__customer_email_consent__customer'] column 'consent_choices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'consent_choices__customer_segments__customer'] column 'consent_choices'[customer_id] is not in the model; relationship skipped",
+    "[relationship 'customer_email_consent__customer_segments__customer'] column 'customer_email_consent'[customer_id] is not in the model; relationship skipped",
+    "[DatabaseQuery] no workspaceId/itemId given; the Direct Lake source uses placeholder ids"
+  ],
+  "completed": true
+}

@@ -1,0 +1,19 @@
+converter: microsoft
+  [PORTABLE (tag preserved)] metric revenue_eur  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] metric customers  -- returned as OSSIE_SQL_2026
+  [REWRITTEN] metric high_spend_customers  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric high_spend_share  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric active_customers  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric email_reachable_customers  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric email_reach  -- review: normalized trees differ; returned 'NULL'
+  [RELABELED] field customer_value.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_value.joined_on  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_value.spend_band  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_value.is_active  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_value.email_reachable  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_value.customer_count  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.invoice  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.ordered_on  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.revenue  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+summary: PORTABLE=2, RELABELED=10, REWRITTEN=5

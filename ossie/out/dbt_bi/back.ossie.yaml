@@ -1,0 +1,173 @@
+version: 0.3.0.dev0
+name: acme_dbt_bi
+datasets:
+- name: customer_value
+  source: '"acme"."bi"."bi_customer_value"'
+  primary_key:
+  - customer
+  description: Every customer with marketing's spend band, activity flag and email
+    reach.
+  fields:
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: joined_on
+    expression:
+      sql: joined_on
+    dimension:
+      is_time: true
+  - name: spend_band
+    expression:
+      sql: spend_band
+    dimension:
+      is_time: false
+  - name: is_active
+    expression:
+      sql: is_active
+    dimension:
+      is_time: false
+  - name: email_reachable
+    expression:
+      sql: email_reachable
+    dimension:
+      is_time: false
+  - name: customer_count
+    expression:
+      sql: customer_id
+    dimension:
+      is_time: false
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      defaults:
+        agg_time_dimension: joined_on
+- name: invoices
+  source: '"acme"."bi"."bi_invoices"'
+  primary_key:
+  - invoice
+  description: Invoiced orders, one row each.
+  fields:
+  - name: invoice
+    expression:
+      sql: order_id
+  - name: customer
+    expression:
+      sql: customer_id
+  - name: ordered_on
+    expression:
+      sql: ordered_on
+    dimension:
+      is_time: true
+  - name: revenue
+    expression:
+      sql: amount_eur
+    dimension:
+      is_time: false
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      defaults:
+        agg_time_dimension: ordered_on
+relationships:
+- name: invoices__customer_value__customer
+  from: invoices
+  to: customer_value
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+metrics:
+- name: revenue_eur
+  expression:
+    sql: SUM(invoices.revenue)
+  description: Total invoiced revenue in EUR. Copied from finance's definition.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: finance
+- name: customers
+  expression:
+    sql: COUNT(DISTINCT customer_value.customer)
+  description: Number of customers.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+- name: high_spend_customers
+  expression:
+    sql: COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)
+  description: Customers in spend band "high", at least 500 EUR invoiced in total.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+- name: high_spend_share
+  expression:
+    sql: (COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)) / NULLIF(COUNT(DISTINCT
+      customer_value.customer), 0)
+  description: High-spend customers (at least 500 EUR invoiced) as a share of all
+    customers.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+        ossie:
+          generated_ratio_helpers:
+            version: 2
+            names:
+            - high_spend_share_numerator
+            - high_spend_share_denominator
+            signature: 75dcff71040278ab9db6816c0572fcd36778df5e3a70a0c5b8298e52b3a5a625
+- name: active_customers
+  expression:
+    sql: COUNT(DISTINCT CASE WHEN is_active = TRUE THEN customer_id END)
+  description: Customers with at least three invoiced orders.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+- name: email_reachable_customers
+  expression:
+    sql: COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)
+  description: Customers whose current email consent is granted.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+- name: email_reach
+  expression:
+    sql: (COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)) /
+      NULLIF(COUNT(DISTINCT customer_value.customer), 0)
+  description: Customers whose current email consent is granted, as a share of all
+    customers.
+  nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      meta:
+        owner: marketing
+        ossie:
+          generated_ratio_helpers:
+            version: 2
+            names:
+            - email_reach_numerator
+            - email_reach_denominator
+            signature: e98d518e64df8743d59db41c22c11e42ab07a5000c35e9425c44631b5be53076
+nonportable_extensions:
+- vendor_name: DBT
+  data:
+    time_spines:
+    - node_relation:
+        alias: metricflow_time_spine
+        schema_name: bi
+        database: acme
+        relation_name: '"acme"."bi"."metricflow_time_spine"'
+      primary_column:
+        name: date_day
+        time_granularity: day
+      custom_granularities: []

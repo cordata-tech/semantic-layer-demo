@@ -1,0 +1,207 @@
+{
+  "converter": "dbt",
+  "rejected": false,
+  "findings": [
+    {
+      "kind": "metric",
+      "name": "revenue_eur",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "metric",
+      "name": "customers",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'COUNT(DISTINCT customers.customer)'"
+    },
+    {
+      "kind": "metric",
+      "name": "choices_recorded_metric",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'SUM(CASE WHEN NOT customer_id IS NULL THEN 1 ELSE 0 END)'"
+    },
+    {
+      "kind": "metric",
+      "name": "invoices",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END)'"
+    },
+    {
+      "kind": "metric",
+      "name": "average_order_value_eur",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned '(SUM(invoices.invoiced_eur))/ NULLIF(SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END),0)'"
+    },
+    {
+      "kind": "field",
+      "name": "customers.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customers.joined_on",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customers.city",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customers.customer_count",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.invoice",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.ordered_on",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.invoiced_eur",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.invoice_count",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.consent_choice",
+      "outcome": "PORTABLE",
+      "tag_preserved": false,
+      "detail": "returned as ANSI_SQL"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.channel",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.recorded_on",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.choices_recorded",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "consent_choices.consents_granted",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_email_consent.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_email_consent.email_consent",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_segments.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_segments.spend_band",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "metric",
+      "name": "consent_rate",
+      "outcome": "DROPPED_DIAGNOSED",
+      "tag_preserved": false,
+      "detail": ""
+    },
+    {
+      "kind": "metric",
+      "name": "consents_granted_metric",
+      "outcome": "DROPPED_DIAGNOSED",
+      "tag_preserved": false,
+      "detail": ""
+    },
+    {
+      "kind": "metric",
+      "name": "high_spend_share",
+      "outcome": "DROPPED_DIAGNOSED",
+      "tag_preserved": false,
+      "detail": ""
+    },
+    {
+      "kind": "metric",
+      "name": "high_spend_customers",
+      "outcome": "DROPPED_DIAGNOSED",
+      "tag_preserved": false,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "PORTABLE": 20,
+    "REWRITTEN": 4,
+    "DROPPED_DIAGNOSED": 4
+  }
+}

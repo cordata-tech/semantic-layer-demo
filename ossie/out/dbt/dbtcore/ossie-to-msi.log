@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File ".converters/pin/dbt/.venv/bin/ossie-dbt", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File ".converters/pin/dbt/src/ossie_dbt/cli.py", line 162, in main
+    _cmd_ossie_to_msi(args)
+  File ".converters/pin/dbt/src/ossie_dbt/cli.py", line 128, in _cmd_ossie_to_msi
+    document = OssieSemanticModel.model_validate(raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".converters/pin/dbt/.venv/lib/python3.12/site-packages/pydantic/main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 5 validation errors for OssieSemanticModel
+version
+  Input should be '0.3.0.dev0' [type=literal_error, input_value='0.1.1', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+name
+  Field required [type=missing, input_value={'version': '0.1.1', 'dia...invoiced in total.'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+datasets
+  Field required [type=missing, input_value={'version': '0.1.1', 'dia...invoiced in total.'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+dialects
+  Extra inputs are not permitted [type=extra_forbidden, input_value=['ANSI_SQL'], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+semantic_model
+  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'name': 'semantic_model... invoiced in total.'}]}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden

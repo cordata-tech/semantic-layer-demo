@@ -94,3 +94,4 @@ semantic layers must also build and validate:
 | `reconcile.py`, `reconcile-mapping.json` | compares the metrics both layers define |
 | `scripts/` | checks that need a running warehouse and no API call: `verify_reader_role.sh` for what the agents' roles can reach, `check_references.py` for the reference values the posts cite |
 | `runs/` | every message, tool call and grade |
+| `ossie/` | both semantic layers through the Apache Ossie converters, offline: `setup.sh`, `run.sh` and their outputs |

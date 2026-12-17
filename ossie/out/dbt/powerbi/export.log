@@ -1,0 +1,34 @@
+[model] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[dataset 'customers'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[dataset 'invoices'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[dataset 'invoices' field 'invoice_count'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[dataset 'consent_choices'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[dataset 'consent_choices' field 'choices_recorded'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[dataset 'consent_choices' field 'consents_granted'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only string concatenation is translated for a calculated column), and Power BI evaluates a measure or calculated column only as DAX; the calculated column uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'revenue_eur'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'revenue_eur'] no home table recorded; the measure is placed on 'customers'
+[metric 'customers'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'customers'] no home table recorded; the measure is placed on 'customers'
+[metric 'consent_rate'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'consent_rate'] no home table recorded; the measure is placed on 'customers'
+[metric 'consent_rate'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'consents_granted_metric'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'consents_granted_metric'] no home table recorded; the measure is placed on 'customers'
+[metric 'consents_granted_metric'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'choices_recorded_metric'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'choices_recorded_metric'] no home table recorded; the measure is placed on 'customers'
+[metric 'choices_recorded_metric'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'invoices'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'invoices'] no home table recorded; the measure is placed on 'customers'
+[metric 'invoices'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'average_order_value_eur'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'average_order_value_eur'] no home table recorded; the measure is placed on 'customers'
+[metric 'average_order_value_eur'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'high_spend_share'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'high_spend_share'] no home table recorded; the measure is placed on 'customers'
+[metric 'high_spend_share'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'high_spend_customers'] foreign nonportable_extensions for vendor 'DBT' have no Power BI equivalent and are dropped
+[metric 'high_spend_customers'] no home table recorded; the measure is placed on 'customers'
+[metric 'high_spend_customers'] a 'OSSIE_SQL_2026' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[DatabaseQuery] no workspaceId/itemId given; the Direct Lake source uses placeholder ids
+33 construct(s) could not be converted faithfully; see the messages above.

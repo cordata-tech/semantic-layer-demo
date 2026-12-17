@@ -1,0 +1,5 @@
+[WARNING] UNSUPPORTED_METRIC_EXPRESSION: consent_rate was dropped during conversion because MetricFlow SIMPLE metrics require one supported aggregation over a safe scalar expression owned by exactly one semantic model
+[WARNING] UNSUPPORTED_METRIC_EXPRESSION: consents_granted_metric was dropped during conversion because MetricFlow SIMPLE metrics require one supported aggregation over a safe scalar expression owned by exactly one semantic model
+[WARNING] UNSUPPORTED_METRIC_EXPRESSION: high_spend_share was dropped during conversion because MetricFlow SIMPLE metrics require one supported aggregation over a safe scalar expression owned by exactly one semantic model
+[WARNING] UNSUPPORTED_METRIC_EXPRESSION: high_spend_customers was dropped during conversion because MetricFlow SIMPLE metrics require one supported aggregation over a safe scalar expression owned by exactly one semantic model
+Written to out/main/dbt/back.semantic_manifest.json

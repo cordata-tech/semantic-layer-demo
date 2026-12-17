@@ -1,0 +1,1 @@
+error: the source of dataset customer_value is a query; a wide table query reads tables, views and metric views only

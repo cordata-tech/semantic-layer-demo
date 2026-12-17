@@ -1,0 +1,342 @@
+{
+  "semantic_models": [
+    {
+      "name": "customer_value",
+      "defaults": {
+        "agg_time_dimension": "joined_on"
+      },
+      "description": "Every customer with marketing's spend band, activity flag and email reach.",
+      "node_relation": {
+        "alias": "\"bi_customer_value\"",
+        "schema_name": "\"bi\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"bi\".\"bi_customer_value\""
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "joined_on",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day"
+          }
+        },
+        {
+          "name": "spend_band",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "is_active",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "email_reachable",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "customer_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "customer_id"
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "defaults": {
+        "agg_time_dimension": "ordered_on"
+      },
+      "description": "Invoiced orders, one row each.",
+      "node_relation": {
+        "alias": "\"bi_invoices\"",
+        "schema_name": "\"bi\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"bi\".\"bi_invoices\""
+      },
+      "entities": [
+        {
+          "name": "invoice",
+          "type": "primary",
+          "expr": "order_id"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "ordered_on",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day"
+          }
+        },
+        {
+          "name": "revenue",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "amount_eur"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "revenue_eur",
+      "description": "Total invoiced revenue in EUR. Copied from finance's definition.",
+      "type": "simple",
+      "type_params": {
+        "expr": "amount_eur",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "finance"
+        }
+      }
+    },
+    {
+      "name": "customers",
+      "description": "Number of customers.",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing"
+        }
+      }
+    },
+    {
+      "name": "high_spend_customers",
+      "description": "Customers in spend band \"high\", at least 500 EUR invoiced in total.",
+      "type": "simple",
+      "type_params": {
+        "expr": "CASE WHEN spend_band = 'high' THEN customer_id END",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing"
+        }
+      }
+    },
+    {
+      "name": "high_spend_share_numerator",
+      "type": "simple",
+      "type_params": {
+        "expr": "CASE WHEN spend_band = 'high' THEN customer_id END",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "high_spend_share_denominator",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "high_spend_share",
+      "description": "High-spend customers (at least 500 EUR invoiced) as a share of all customers.",
+      "type": "ratio",
+      "type_params": {
+        "numerator": {
+          "name": "high_spend_share_numerator"
+        },
+        "denominator": {
+          "name": "high_spend_share_denominator"
+        },
+        "input_measures": [],
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing",
+          "ossie": {
+            "generated_ratio_helpers": {
+              "version": 2,
+              "names": [
+                "high_spend_share_numerator",
+                "high_spend_share_denominator"
+              ],
+              "signature": "75dcff71040278ab9db6816c0572fcd36778df5e3a70a0c5b8298e52b3a5a625"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "active_customers",
+      "description": "Customers with at least three invoiced orders.",
+      "type": "simple",
+      "type_params": {
+        "expr": "CASE WHEN is_active = TRUE THEN customer_id END",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing"
+        }
+      }
+    },
+    {
+      "name": "email_reachable_customers",
+      "description": "Customers whose current email consent is granted.",
+      "type": "simple",
+      "type_params": {
+        "expr": "CASE WHEN email_reachable = TRUE THEN customer_id END",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing"
+        }
+      }
+    },
+    {
+      "name": "email_reach_numerator",
+      "type": "simple",
+      "type_params": {
+        "expr": "CASE WHEN email_reachable = TRUE THEN customer_id END",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "email_reach_denominator",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "email_reach",
+      "description": "Customers whose current email consent is granted, as a share of all customers.",
+      "type": "ratio",
+      "type_params": {
+        "numerator": {
+          "name": "email_reach_numerator"
+        },
+        "denominator": {
+          "name": "email_reach_denominator"
+        },
+        "input_measures": [],
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "marketing",
+          "ossie": {
+            "generated_ratio_helpers": {
+              "version": 2,
+              "names": [
+                "email_reach_numerator",
+                "email_reach_denominator"
+              ],
+              "signature": "e98d518e64df8743d59db41c22c11e42ab07a5000c35e9425c44631b5be53076"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "project_configuration": {
+    "time_spine_table_configurations": [],
+    "dsi_package_version": {
+      "major_version": "0",
+      "minor_version": "214",
+      "patch_version": "0"
+    },
+    "time_spines": [
+      {
+        "node_relation": {
+          "alias": "metricflow_time_spine",
+          "schema_name": "bi",
+          "database": "acme",
+          "relation_name": "\"acme\".\"bi\".\"metricflow_time_spine\""
+        },
+        "primary_column": {
+          "name": "date_day",
+          "time_granularity": "day"
+        },
+        "custom_granularities": []
+      }
+    ]
+  },
+  "saved_queries": []
+}

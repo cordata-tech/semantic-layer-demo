@@ -1,0 +1,5 @@
+error: the input is not a valid Ossie model:
+  [Schema] version: '0.3.0.dev0' was expected
+  [Schema] (root): 'name' is a required property
+  [Schema] (root): 'datasets' is a required property
+  [Schema] (root): Additional properties are not allowed ('dialects', 'semantic_model' were unexpected)

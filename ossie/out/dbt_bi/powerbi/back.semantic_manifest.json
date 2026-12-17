@@ -1,0 +1,126 @@
+{
+  "semantic_models": [
+    {
+      "name": "customer_value",
+      "description": "Every customer with marketing's spend band, activity flag and email reach.",
+      "node_relation": {
+        "alias": "bi_customer_value",
+        "schema_name": "bi",
+        "relation_name": "bi.bi_customer_value"
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "joined_on",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "spend_band",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "is_active",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "email_reachable",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "customer_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "customer_id"
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "description": "Invoiced orders, one row each.",
+      "node_relation": {
+        "alias": "bi_invoices",
+        "schema_name": "bi",
+        "relation_name": "bi.bi_invoices"
+      },
+      "entities": [
+        {
+          "name": "invoice",
+          "type": "primary",
+          "expr": "order_id"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "ordered_on",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "revenue",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "amount_eur"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "revenue_eur",
+      "description": "Total invoiced revenue in EUR. Copied from finance's definition.",
+      "type": "simple",
+      "type_params": {
+        "expr": "amount_eur",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "customers",
+      "description": "Number of customers.",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customer_value",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    }
+  ],
+  "project_configuration": {
+    "time_spine_table_configurations": [],
+    "dsi_package_version": {
+      "major_version": "0",
+      "minor_version": "214",
+      "patch_version": "0"
+    },
+    "time_spines": []
+  },
+  "saved_queries": []
+}

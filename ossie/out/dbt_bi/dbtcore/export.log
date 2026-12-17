@@ -1,0 +1,17 @@
+[document] legacy root 'dialects' declaration is discarded during migration
+[metric 'revenue_eur'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'customers'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'customers'] a 'ANSI_SQL' expression could not be translated to DAX (column 'customer_value.customer_id' does not resolve to exactly one dataset field), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'high_spend_customers'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'high_spend_customers'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'high_spend_share'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'high_spend_share'] a 'ANSI_SQL' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'active_customers'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'active_customers'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'email_reachable_customers'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'email_reachable_customers'] a 'ANSI_SQL' expression could not be translated to DAX (only an aggregate over a single column reference is translated), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[metric 'email_reach'] no home table recorded; the measure is placed on 'customer_value'
+[metric 'email_reach'] a 'ANSI_SQL' expression could not be translated to DAX (only supported aggregate expressions can be used in a metric), and Power BI evaluates a measure or calculated column only as DAX; the measure uses BLANK() and preserves the original dialect and expression as annotations. Supply a 'DAX' expression to convert it.
+[relationship 'invoices__customer_value__customer'] column 'invoices'[customer_id] is not in the model; relationship skipped
+[DatabaseQuery] no workspaceId/itemId given; the Direct Lake source uses placeholder ids
+16 construct(s) could not be converted faithfully; see the messages above.

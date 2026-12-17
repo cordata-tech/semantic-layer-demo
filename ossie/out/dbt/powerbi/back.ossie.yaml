@@ -1,0 +1,522 @@
+version: 0.3.0.dev0
+name: acme_dbt
+datasets:
+- name: customers
+  source: analytics.crm_customers
+  primary_key:
+  - customer
+  description: Every customer of ACME Finanz GmbH, one row each.
+  fields:
+  - name: customer
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  - name: joined_on
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: joined_on
+  - name: city
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: city
+  - name: customer_count
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      partitions:
+      - name: customers
+        mode: directLake
+        source:
+          type: entity
+          entityName: crm_customers
+          schemaName: analytics
+          expressionSource: DatabaseQuery
+- name: invoices
+  source: analytics.billing_invoices
+  primary_key:
+  - invoice
+  description: Invoiced orders, one row each, for customers ACME knows.
+  fields:
+  - name: invoice
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: order_id
+  - name: customer
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  - name: ordered_on
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: ordered_on
+  - name: invoiced_eur
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: amount_eur
+  - name: invoice_count
+    expression:
+      nonportable_dialects:
+      - dialect: OSSIE_SQL_2026
+        expression: 'NULL'
+      - dialect: DAX
+        expression: BLANK()
+    nonportable_extensions:
+    - vendor_name: POWER_BI
+      data:
+        _v: 2
+        annotations:
+        - name: OssieExpressionDialect
+          value: OSSIE_SQL_2026
+        - name: OssieExpression
+          value: CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      partitions:
+      - name: invoices
+        mode: directLake
+        source:
+          type: entity
+          entityName: billing_invoices
+          schemaName: analytics
+          expressionSource: DatabaseQuery
+- name: consent_choices
+  source: analytics.crm_consent_state
+  primary_key:
+  - consent_choice
+  description: |
+    Each customer's current consent choice per channel: the latest event, by recorded_on and then event_id, as crm_consent_state keeps it. A customer who never recorded a choice on a channel has no row for it.
+  fields:
+  - name: consent_choice
+    expression:
+      nonportable_dialects:
+      - dialect: DAX
+        expression: '''consent_choices''[customer] & "-" & ''consent_choices''[channel]'
+    nonportable_extensions:
+    - vendor_name: POWER_BI
+      data:
+        _v: 2
+        annotations:
+        - name: OssieExpressionDialect
+          value: ANSI_SQL
+        - name: OssieExpression
+          value: customer_id || '-' || channel
+  - name: customer
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  - name: channel
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: channel
+  - name: recorded_on
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: recorded_on
+  - name: choices_recorded
+    expression:
+      nonportable_dialects:
+      - dialect: OSSIE_SQL_2026
+        expression: 'NULL'
+      - dialect: DAX
+        expression: BLANK()
+    nonportable_extensions:
+    - vendor_name: POWER_BI
+      data:
+        _v: 2
+        annotations:
+        - name: OssieExpressionDialect
+          value: OSSIE_SQL_2026
+        - name: OssieExpression
+          value: CASE WHEN customer_id IS NOT NULL THEN 1 ELSE 0 END
+  - name: consents_granted
+    expression:
+      nonportable_dialects:
+      - dialect: OSSIE_SQL_2026
+        expression: 'NULL'
+      - dialect: DAX
+        expression: BLANK()
+    nonportable_extensions:
+    - vendor_name: POWER_BI
+      data:
+        _v: 2
+        annotations:
+        - name: OssieExpressionDialect
+          value: OSSIE_SQL_2026
+        - name: OssieExpression
+          value: case when granted then 1 else 0 end
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      partitions:
+      - name: consent_choices
+        mode: directLake
+        source:
+          type: entity
+          entityName: crm_consent_state
+          schemaName: analytics
+          expressionSource: DatabaseQuery
+- name: customer_email_consent
+  source: analytics.crm_email_consent
+  primary_key:
+  - customer
+  description: |
+    Each customer's current email consent, true or false. A customer who never recorded an email choice counts as not consenting.
+  fields:
+  - name: customer
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  - name: email_consent
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: email_consent
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      partitions:
+      - name: customer_email_consent
+        mode: directLake
+        source:
+          type: entity
+          entityName: crm_email_consent
+          schemaName: analytics
+          expressionSource: DatabaseQuery
+- name: customer_segments
+  source: analytics.crm_customer_segments
+  primary_key:
+  - customer
+  description: |
+    Each customer's spend band. "high" means at least 100 EUR invoiced in total, as crm_customer_segments defines it.
+  fields:
+  - name: customer
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+  - name: spend_band
+    expression:
+      nonportable_dialects:
+      - dialect: ANSI_SQL
+        expression: spend_band
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      partitions:
+      - name: customer_segments
+        mode: directLake
+        source:
+          type: entity
+          entityName: crm_customer_segments
+          schemaName: analytics
+          expressionSource: DatabaseQuery
+relationships:
+- name: invoices_customer_to_customers_customer
+  from: invoices
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: invoices__customers__customer
+- name: consent_choices_customer_to_customers_customer
+  from: consent_choices
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: consent_choices__customers__customer
+- name: customer_email_consent_customer_to_customers_customer
+  from: customer_email_consent
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: customer_email_consent__customers__customer
+- name: customer_segments_customer_to_customers_customer
+  from: customer_segments
+  to: customers
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: customer_segments__customers__customer
+- name: invoices_customer_to_customer_email_consent_customer
+  from: invoices
+  to: customer_email_consent
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: invoices__customer_email_consent__customer
+- name: invoices_customer_to_customer_segments_customer
+  from: invoices
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: invoices__customer_segments__customer
+- name: consent_choices_customer_to_customer_email_consent_customer
+  from: consent_choices
+  to: customer_email_consent
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: consent_choices__customer_email_consent__customer
+- name: consent_choices_customer_to_customer_segments_customer
+  from: consent_choices
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: consent_choices__customer_segments__customer
+- name: customer_email_consent_customer_to_customer_segments_customer
+  from: customer_email_consent
+  to: customer_segments
+  from_columns:
+  - customer
+  to_columns:
+  - customer
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      name: customer_email_consent__customer_segments__customer
+metrics:
+- name: revenue_eur
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: SUM(invoices.invoiced_eur)
+    - dialect: DAX
+      expression: SUM('invoices'[invoiced_eur])
+  description: Total invoiced amount in EUR, from billing_invoices.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: SUM(invoices.invoiced_eur)
+      table: customers
+- name: customers
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: COUNT(DISTINCT customers.customer_count)
+    - dialect: DAX
+      expression: DISTINCTCOUNTNOBLANK('customers'[customer_count])
+  description: Number of distinct customers.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: COUNT(DISTINCT customers.customer_count)
+      table: customers
+- name: consent_rate
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: |
+    Share of customers who have granted consent on a channel, among those who recorded a current choice on it. Group by consent_choice__channel.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: (SUM(case when granted then 1 else 0 end)) / NULLIF(SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END), 0)
+      table: customers
+- name: consents_granted_metric
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: Customers whose current choice on a channel is granted.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: SUM(case when granted then 1 else 0 end)
+      table: customers
+- name: choices_recorded_metric
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: Customers with a current choice on a channel, granted or not.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END)
+      table: customers
+- name: invoices
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: Number of invoiced orders.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END)
+      table: customers
+- name: average_order_value_eur
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: Revenue divided by the number of invoiced orders.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: (SUM(invoices.invoiced_eur)) / NULLIF(SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END), 0)
+      table: customers
+- name: high_spend_share
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: High-spend customers as a share of all customers.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: (COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)) / NULLIF(COUNT(DISTINCT customers.customer_count), 0)
+      table: customers
+- name: high_spend_customers
+  expression:
+    nonportable_dialects:
+    - dialect: OSSIE_SQL_2026
+      expression: 'NULL'
+    - dialect: DAX
+      expression: BLANK()
+  description: Customers in spend band "high", at least 100 EUR invoiced in total.
+  nonportable_extensions:
+  - vendor_name: POWER_BI
+    data:
+      _v: 2
+      annotations:
+      - name: OssieExpressionDialect
+        value: OSSIE_SQL_2026
+      - name: OssieExpression
+        value: COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)
+      table: customers
+nonportable_extensions:
+- vendor_name: POWER_BI
+  data:
+    _v: 2
+    expressions:
+    - name: DatabaseQuery
+      kind: m
+      expression:
+      - let
+      - '    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000000")'
+      - in
+      - '    Source'
+    culture: en-US
+    defaultPowerBIDataSourceVersion: powerBI_V3
+    document:
+      compatibilityLevel: 1702

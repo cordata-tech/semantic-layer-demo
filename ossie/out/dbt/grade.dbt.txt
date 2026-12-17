@@ -1,0 +1,30 @@
+converter: dbt
+  [PORTABLE (tag preserved)] metric revenue_eur  -- returned as OSSIE_SQL_2026
+  [REWRITTEN] metric customers  -- review: normalized trees differ; returned 'COUNT(DISTINCT customers.customer)'
+  [REWRITTEN] metric choices_recorded_metric  -- review: normalized trees differ; returned 'SUM(CASE WHEN NOT customer_id IS NULL THEN 1 ELSE 0 END)'
+  [REWRITTEN] metric invoices  -- review: normalized trees differ; returned 'SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END)'
+  [REWRITTEN] metric average_order_value_eur  -- review: normalized trees differ; returned '(SUM(invoices.invoiced_eur))/ NULLIF(SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END),0)'
+  [PORTABLE (tag preserved)] field customers.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customers.joined_on  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customers.city  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customers.customer_count  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.invoice  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.ordered_on  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.invoiced_eur  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field invoices.invoice_count  -- returned as OSSIE_SQL_2026
+  [PORTABLE] field consent_choices.consent_choice  -- returned as ANSI_SQL
+  [PORTABLE (tag preserved)] field consent_choices.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field consent_choices.channel  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field consent_choices.recorded_on  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field consent_choices.choices_recorded  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field consent_choices.consents_granted  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_email_consent.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_email_consent.email_consent  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_segments.customer  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] field customer_segments.spend_band  -- returned as OSSIE_SQL_2026
+  [DROPPED_DIAGNOSED] metric consent_rate
+  [DROPPED_DIAGNOSED] metric consents_granted_metric
+  [DROPPED_DIAGNOSED] metric high_spend_share
+  [DROPPED_DIAGNOSED] metric high_spend_customers
+summary: DROPPED_DIAGNOSED=4, PORTABLE=20, REWRITTEN=4

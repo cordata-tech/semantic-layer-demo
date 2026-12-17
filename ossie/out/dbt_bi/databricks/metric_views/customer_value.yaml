@@ -1,0 +1,17 @@
+# Metric view: demo.acme.customer_value
+version: '1.1'
+source: '"acme"."bi"."bi_customer_value"'
+comment: Every customer with marketing's spend band, activity flag and email reach.
+dimensions:
+- name: customer
+  expr: customer_id
+- name: joined_on
+  expr: joined_on
+- name: spend_band
+  expr: spend_band
+- name: is_active
+  expr: is_active
+- name: email_reachable
+  expr: email_reachable
+- name: customer_count
+  expr: customer_id

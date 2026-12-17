@@ -1,0 +1,3 @@
+[model] shared Power Query expressions and parameters ('expressions') has no Apache Ossie counterpart; preserved in the Power BI stash for round trip, but not represented in the Apache Ossie document
+[table 'consent_choices' column 'consent_choice'] DAX calculated column kept as-is; not translated to OSSIE_SQL_2026 (column [customer] has a type that is a later tier for calculated columns)
+2 construct(s) could not be converted faithfully; see the messages above.

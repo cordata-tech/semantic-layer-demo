@@ -1,0 +1,30 @@
+converter: microsoft
+  [PORTABLE (tag preserved)] metric revenue_eur  -- returned as OSSIE_SQL_2026
+  [PORTABLE (tag preserved)] metric customers  -- returned as OSSIE_SQL_2026
+  [REWRITTEN] metric consent_rate  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric consents_granted_metric  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric choices_recorded_metric  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric invoices  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric average_order_value_eur  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric high_spend_share  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] metric high_spend_customers  -- review: normalized trees differ; returned 'NULL'
+  [RELABELED] field customers.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customers.joined_on  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customers.city  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customers.customer_count  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.invoice  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.ordered_on  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field invoices.invoiced_eur  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [REWRITTEN] field invoices.invoice_count  -- review: normalized trees differ; returned 'NULL'
+  [SURVIVED_VENDOR_ONLY] field consent_choices.consent_choice  -- returned as DAX
+  [RELABELED] field consent_choices.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field consent_choices.channel  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field consent_choices.recorded_on  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [REWRITTEN] field consent_choices.choices_recorded  -- review: normalized trees differ; returned 'NULL'
+  [REWRITTEN] field consent_choices.consents_granted  -- review: normalized trees differ; returned 'NULL'
+  [RELABELED] field customer_email_consent.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_email_consent.email_consent  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_segments.customer  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+  [RELABELED] field customer_segments.spend_band  -- authored OSSIE_SQL_2026, returned ANSI_SQL
+summary: PORTABLE=2, RELABELED=15, REWRITTEN=10, SURVIVED_VENDOR_ONLY=1

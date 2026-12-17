@@ -17,4 +17,4 @@ target-version = "py312"
 
 [tool.codespell]
 # Run logs quote model output verbatim, and the lock file holds package names.
-skip = "./runs,./uv.lock,./.venv,./dbt/target,./dbt_bi/target,./dbt/logs,./dbt_bi/logs,./data/day-*"
+skip = "./runs,./ossie/in,./ossie/out,./ossie/.converters,./uv.lock,./.venv,./dbt/target,./dbt_bi/target,./dbt/logs,./dbt_bi/logs,./data/day-*"

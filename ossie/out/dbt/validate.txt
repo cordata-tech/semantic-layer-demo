@@ -1,0 +1,5 @@
+  [Reference] Warning: Metric 'consent_rate' in model 'acme_dbt' (OSSIE_SQL_2026): 'granted' is not qualified; metric expressions refer to fields as dataset.field
+  [Reference] Warning: Metric 'consents_granted_metric' in model 'acme_dbt' (OSSIE_SQL_2026): 'granted' is not qualified; metric expressions refer to fields as dataset.field
+  [Reference] Warning: Metric 'high_spend_share' in model 'acme_dbt' (OSSIE_SQL_2026): 'customer__spend_band' is not qualified; metric expressions refer to fields as dataset.field
+  [Reference] Warning: Metric 'high_spend_customers' in model 'acme_dbt' (OSSIE_SQL_2026): 'customer__spend_band' is not qualified; metric expressions refer to fields as dataset.field
+Validation PASSED: ossie.yaml

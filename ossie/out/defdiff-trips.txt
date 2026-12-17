@@ -1,0 +1,57 @@
+===== dbt: dbt round trip, 8 differences
+  metric average_order_value_eur: expression: '(SUM(invoices.invoiced_eur)) / NULLIF(SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END), 0)' vs '(SUM(invoices.invoiced_eur)) / NULLIF(SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END), 0)'
+  metric choices_recorded_metric: expression: 'SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END)' vs 'SUM(CASE WHEN NOT customer_id IS NULL THEN 1 ELSE 0 END)'
+  metric customers: expression: 'COUNT(DISTINCT customers.customer_count)' vs 'COUNT(DISTINCT customers.customer)'
+  metric invoices: expression: 'SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END)' vs 'SUM(CASE WHEN NOT order_id IS NULL THEN 1 ELSE 0 END)'
+  metric consent_rate: only in the first
+  metric consents_granted_metric: only in the first
+  metric high_spend_customers: only in the first
+  metric high_spend_share: only in the first
+===== dbt: Power BI round trip, 25 differences
+  metric average_order_value_eur: expression: '(SUM(invoices.invoiced_eur)) / NULLIF(SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END), 0)' vs 'NULL'
+  metric average_order_value_eur: owner: finance vs None
+  metric choices_recorded_metric: expression: 'SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END)' vs 'NULL'
+  metric choices_recorded_metric: owner: data-protection vs None
+  metric consent_rate: expression: '(SUM(case when granted then 1 else 0 end)) / NULLIF(SUM(CASE WHEN consent_choices.customer IS NOT NULL THEN 1 ELSE 0 END), 0)' vs 'NULL'
+  metric consent_rate: owner: data-protection vs None
+  metric consents_granted_metric: expression: 'SUM(case when granted then 1 else 0 end)' vs 'NULL'
+  metric consents_granted_metric: owner: data-protection vs None
+  metric customers: owner: crm vs None
+  metric high_spend_customers: expression: "COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)" vs 'NULL'
+  metric high_spend_customers: owner: finance vs None
+  metric high_spend_share: expression: "(COUNT(DISTINCT CASE WHEN customer__spend_band = 'high' THEN customers.customer_count END)) / NULLIF(COUNT(DISTINCT customers.customer_count), 0)" vs 'NULL'
+  metric high_spend_share: owner: finance vs None
+  metric invoices: expression: 'SUM(CASE WHEN invoices.invoice IS NOT NULL THEN 1 ELSE 0 END)' vs 'NULL'
+  metric invoices: owner: finance vs None
+  metric revenue_eur: owner: finance vs None
+  dataset consent_choices: source '"acme"."analytics"."crm_consent_state"' vs 'analytics.crm_consent_state'
+  field consent_choices.choices_recorded: 'CASE WHEN customer_id IS NOT NULL THEN 1 ELSE 0 END' vs 'NULL'
+  field consent_choices.consent_choice: "customer_id || '-' || channel" vs '\'consent_choices\'[customer] & "-" & \'consent_choices\'[channel]'
+  field consent_choices.consents_granted: 'case when granted then 1 else 0 end' vs 'NULL'
+  dataset customer_email_consent: source '"acme"."analytics"."crm_email_consent"' vs 'analytics.crm_email_consent'
+  dataset customer_segments: source '"acme"."analytics"."crm_customer_segments"' vs 'analytics.crm_customer_segments'
+  dataset customers: source '"acme"."analytics"."crm_customers"' vs 'analytics.crm_customers'
+  dataset invoices: source '"acme"."analytics"."billing_invoices"' vs 'analytics.billing_invoices'
+  field invoices.invoice_count: 'CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END' vs 'NULL'
+===== dbt_bi: dbt round trip, 6 differences
+  metric active_customers: expression: 'COUNT(DISTINCT CASE WHEN customer_value.is_active = true THEN customer_value.customer_count END)' vs 'COUNT(DISTINCT CASE WHEN is_active = TRUE THEN customer_id END)'
+  metric customers: expression: 'COUNT(DISTINCT customer_value.customer_count)' vs 'COUNT(DISTINCT customer_value.customer)'
+  metric email_reach: expression: '(COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)' vs '(COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)) / NULLIF(COUNT(DISTINCT customer_value.customer), 0)'
+  metric email_reachable_customers: expression: 'COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)' vs 'COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)'
+  metric high_spend_customers: expression: "COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)" vs "COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)"
+  metric high_spend_share: expression: "(COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)" vs "(COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)) / NULLIF(COUNT(DISTINCT customer_value.customer), 0)"
+===== dbt_bi: Power BI round trip, 14 differences
+  metric active_customers: expression: 'COUNT(DISTINCT CASE WHEN customer_value.is_active = true THEN customer_value.customer_count END)' vs 'NULL'
+  metric active_customers: owner: marketing vs None
+  metric customers: owner: marketing vs None
+  metric email_reach: expression: '(COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)' vs 'NULL'
+  metric email_reach: owner: marketing vs None
+  metric email_reachable_customers: expression: 'COUNT(DISTINCT CASE WHEN customer_value.email_reachable = true THEN customer_value.customer_count END)' vs 'NULL'
+  metric email_reachable_customers: owner: marketing vs None
+  metric high_spend_customers: expression: "COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)" vs 'NULL'
+  metric high_spend_customers: owner: marketing vs None
+  metric high_spend_share: expression: "(COUNT(DISTINCT CASE WHEN customer_value.spend_band = 'high' THEN customer_value.customer_count END)) / NULLIF(COUNT(DISTINCT customer_value.customer_count), 0)" vs 'NULL'
+  metric high_spend_share: owner: marketing vs None
+  metric revenue_eur: owner: finance vs None
+  dataset customer_value: source '"acme"."bi"."bi_customer_value"' vs 'bi.bi_customer_value'
+  dataset invoices: source '"acme"."bi"."bi_invoices"' vs 'bi.bi_invoices'

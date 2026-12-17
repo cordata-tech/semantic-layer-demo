@@ -1,0 +1,129 @@
+{
+  "converter": "dbt",
+  "rejected": false,
+  "findings": [
+    {
+      "kind": "metric",
+      "name": "revenue_eur",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "metric",
+      "name": "customers",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'COUNT(DISTINCT customer_value.customer)'"
+    },
+    {
+      "kind": "metric",
+      "name": "high_spend_customers",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned \"COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END)\""
+    },
+    {
+      "kind": "metric",
+      "name": "high_spend_share",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned \"(COUNT(DISTINCT CASE WHEN spend_band = 'high' THEN customer_id END))/ NULLIF(COUNT(DISTINCT customer_value.customer),0)\""
+    },
+    {
+      "kind": "metric",
+      "name": "active_customers",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'COUNT(DISTINCT CASE WHEN is_active = TRUE THEN customer_id END)'"
+    },
+    {
+      "kind": "metric",
+      "name": "email_reachable_customers",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned 'COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END)'"
+    },
+    {
+      "kind": "metric",
+      "name": "email_reach",
+      "outcome": "REWRITTEN",
+      "tag_preserved": false,
+      "detail": "review: normalized trees differ; returned '(COUNT(DISTINCT CASE WHEN email_reachable = TRUE THEN customer_id END))/ NULLIF(COUNT(DISTINCT customer_value.customer),0)'"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.joined_on",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.spend_band",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.is_active",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.email_reachable",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "customer_value.customer_count",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.invoice",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.customer",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.ordered_on",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    },
+    {
+      "kind": "field",
+      "name": "invoices.revenue",
+      "outcome": "PORTABLE",
+      "tag_preserved": true,
+      "detail": "returned as OSSIE_SQL_2026"
+    }
+  ],
+  "summary": {
+    "PORTABLE": 11,
+    "REWRITTEN": 6
+  }
+}

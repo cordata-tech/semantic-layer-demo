@@ -1,0 +1,362 @@
+{
+  "semantic_models": [
+    {
+      "name": "customers",
+      "defaults": {
+        "agg_time_dimension": "joined_on"
+      },
+      "description": "Every customer of ACME Finanz GmbH, one row each.",
+      "node_relation": {
+        "alias": "\"crm_customers\"",
+        "schema_name": "\"analytics\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"analytics\".\"crm_customers\""
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "joined_on",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day"
+          }
+        },
+        {
+          "name": "city",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "customer_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "customer_id"
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "defaults": {
+        "agg_time_dimension": "ordered_on"
+      },
+      "description": "Invoiced orders, one row each, for customers ACME knows.",
+      "node_relation": {
+        "alias": "\"billing_invoices\"",
+        "schema_name": "\"analytics\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"analytics\".\"billing_invoices\""
+      },
+      "entities": [
+        {
+          "name": "invoice",
+          "type": "primary",
+          "expr": "order_id"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "ordered_on",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day"
+          }
+        },
+        {
+          "name": "invoiced_eur",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "amount_eur"
+        },
+        {
+          "name": "invoice_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END"
+        }
+      ]
+    },
+    {
+      "name": "consent_choices",
+      "defaults": {
+        "agg_time_dimension": "recorded_on"
+      },
+      "description": "Each customer's current consent choice per channel: the latest event, by recorded_on and then event_id, as crm_consent_state keeps it. A customer who never recorded a choice on a channel has no row for it.\n",
+      "node_relation": {
+        "alias": "\"crm_consent_state\"",
+        "schema_name": "\"analytics\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"analytics\".\"crm_consent_state\""
+      },
+      "entities": [
+        {
+          "name": "consent_choice",
+          "type": "primary",
+          "expr": "customer_id || '-' || channel"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "channel",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "recorded_on",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day"
+          }
+        },
+        {
+          "name": "choices_recorded",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "CASE WHEN customer_id IS NOT NULL THEN 1 ELSE 0 END"
+        },
+        {
+          "name": "consents_granted",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "case when granted then 1 else 0 end"
+        }
+      ]
+    },
+    {
+      "name": "customer_email_consent",
+      "description": "Each customer's current email consent, true or false. A customer who never recorded an email choice counts as not consenting.\n",
+      "node_relation": {
+        "alias": "\"crm_email_consent\"",
+        "schema_name": "\"analytics\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"analytics\".\"crm_email_consent\""
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "email_consent",
+          "type": "categorical",
+          "is_partition": false
+        }
+      ]
+    },
+    {
+      "name": "customer_segments",
+      "description": "Each customer's spend band. \"high\" means at least 100 EUR invoiced in total, as crm_customer_segments defines it.\n",
+      "node_relation": {
+        "alias": "\"crm_customer_segments\"",
+        "schema_name": "\"analytics\"",
+        "database": "\"acme\"",
+        "relation_name": "\"acme\".\"analytics\".\"crm_customer_segments\""
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "spend_band",
+          "type": "categorical",
+          "is_partition": false
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "revenue_eur",
+      "description": "Total invoiced amount in EUR, from billing_invoices.",
+      "type": "simple",
+      "type_params": {
+        "expr": "amount_eur",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "finance"
+        }
+      }
+    },
+    {
+      "name": "customers",
+      "description": "Number of distinct customers.",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customers",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "crm"
+        }
+      }
+    },
+    {
+      "name": "choices_recorded_metric",
+      "description": "Customers with a current choice on a channel, granted or not.",
+      "type": "simple",
+      "type_params": {
+        "expr": "NOT customer_id IS NULL",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "consent_choices",
+          "agg": "sum_boolean"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "data-protection"
+        }
+      }
+    },
+    {
+      "name": "invoices",
+      "description": "Number of invoiced orders.",
+      "type": "simple",
+      "type_params": {
+        "expr": "NOT order_id IS NULL",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum_boolean"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "finance"
+        }
+      }
+    },
+    {
+      "name": "average_order_value_eur_numerator",
+      "type": "simple",
+      "type_params": {
+        "expr": "amount_eur",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "average_order_value_eur_denominator",
+      "type": "simple",
+      "type_params": {
+        "expr": "NOT order_id IS NULL",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum_boolean"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "average_order_value_eur",
+      "description": "Revenue divided by the number of invoiced orders.",
+      "type": "ratio",
+      "type_params": {
+        "numerator": {
+          "name": "average_order_value_eur_numerator"
+        },
+        "denominator": {
+          "name": "average_order_value_eur_denominator"
+        },
+        "input_measures": [],
+        "join_to_timespine": false,
+        "is_private": false
+      },
+      "config": {
+        "meta": {
+          "owner": "finance",
+          "ossie": {
+            "generated_ratio_helpers": {
+              "version": 2,
+              "names": [
+                "average_order_value_eur_numerator",
+                "average_order_value_eur_denominator"
+              ],
+              "signature": "e161c0d50e9be1540d4fe415ecfeccb57263007c714daa1816c85d18a9339c29"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "project_configuration": {
+    "time_spine_table_configurations": [],
+    "dsi_package_version": {
+      "major_version": "0",
+      "minor_version": "214",
+      "patch_version": "0"
+    },
+    "time_spines": [
+      {
+        "node_relation": {
+          "alias": "metricflow_time_spine",
+          "schema_name": "analytics",
+          "database": "acme",
+          "relation_name": "\"acme\".\"analytics\".\"metricflow_time_spine\""
+        },
+        "primary_column": {
+          "name": "date_day",
+          "time_granularity": "day"
+        },
+        "custom_granularities": []
+      }
+    ]
+  },
+  "saved_queries": []
+}

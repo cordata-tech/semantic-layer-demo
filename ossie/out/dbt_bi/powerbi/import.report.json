@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "direction": "import",
+  "entries": [
+    {
+      "kind": "model",
+      "source_path": "/model",
+      "status": "translated",
+      "name": "acme_dbt_bi",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "expressions"
+      ]
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/model/tables/0",
+      "status": "translated",
+      "name": "customer_value",
+      "table": "customer_value",
+      "target_name": "customer_value",
+      "vendor": "POWER_BI"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/0",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/1",
+      "status": "translated",
+      "name": "joined_on",
+      "target_name": "joined_on",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/2",
+      "status": "translated",
+      "name": "spend_band",
+      "target_name": "spend_band",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/3",
+      "status": "translated",
+      "name": "is_active",
+      "target_name": "is_active",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/4",
+      "status": "translated",
+      "name": "email_reachable",
+      "target_name": "email_reachable",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/0/columns/5",
+      "status": "translated",
+      "name": "customer_count",
+      "target_name": "customer_count",
+      "target_dataset": "customer_value",
+      "table": "customer_value"
+    },
+    {
+      "kind": "dataset",
+      "source_path": "/model/tables/1",
+      "status": "translated",
+      "name": "invoices",
+      "table": "invoices",
+      "target_name": "invoices",
+      "vendor": "POWER_BI"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/1/columns/0",
+      "status": "translated",
+      "name": "invoice",
+      "target_name": "invoice",
+      "target_dataset": "invoices",
+      "table": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/1/columns/1",
+      "status": "translated",
+      "name": "customer",
+      "target_name": "customer",
+      "target_dataset": "invoices",
+      "table": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/1/columns/2",
+      "status": "translated",
+      "name": "ordered_on",
+      "target_name": "ordered_on",
+      "target_dataset": "invoices",
+      "table": "invoices"
+    },
+    {
+      "kind": "field",
+      "source_path": "/model/tables/1/columns/3",
+      "status": "translated",
+      "name": "revenue",
+      "target_name": "revenue",
+      "target_dataset": "invoices",
+      "table": "invoices"
+    },
+    {
+      "kind": "relationship",
+      "source_path": "/model/relationships/0",
+      "status": "translated",
+      "name": "invoices__customer_value__customer",
+      "target_name": "invoices_customer_to_customer_value_customer",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "name"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/0",
+      "status": "translated",
+      "name": "revenue_eur",
+      "target_name": "revenue_eur",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/1",
+      "status": "translated",
+      "name": "customers",
+      "target_name": "customers",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/2",
+      "status": "translated",
+      "name": "high_spend_customers",
+      "target_name": "high_spend_customers",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/3",
+      "status": "translated",
+      "name": "high_spend_share",
+      "target_name": "high_spend_share",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/4",
+      "status": "translated",
+      "name": "active_customers",
+      "target_name": "active_customers",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/5",
+      "status": "translated",
+      "name": "email_reachable_customers",
+      "target_name": "email_reachable_customers",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    },
+    {
+      "kind": "metric",
+      "source_path": "/model/tables/0/measures/6",
+      "status": "translated",
+      "name": "email_reach",
+      "target_name": "email_reach",
+      "table": "customer_value",
+      "source_dialect": "DAX",
+      "target_dialect": "OSSIE_SQL_2026",
+      "vendor": "POWER_BI",
+      "metadata_properties": [
+        "annotations",
+        "table"
+      ]
+    }
+  ],
+  "warnings": [
+    "[model] shared Power Query expressions and parameters ('expressions') has no Apache Ossie counterpart; preserved in the Power BI stash for round trip, but not represented in the Apache Ossie document"
+  ],
+  "completed": true
+}

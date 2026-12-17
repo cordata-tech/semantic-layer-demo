@@ -1,0 +1,216 @@
+{
+  "semantic_models": [
+    {
+      "name": "customers",
+      "description": "Every customer of ACME Finanz GmbH, one row each.",
+      "node_relation": {
+        "alias": "crm_customers",
+        "schema_name": "analytics",
+        "relation_name": "analytics.crm_customers"
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "joined_on",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "city",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "customer_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "customer_id"
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "description": "Invoiced orders, one row each, for customers ACME knows.",
+      "node_relation": {
+        "alias": "billing_invoices",
+        "schema_name": "analytics",
+        "relation_name": "analytics.billing_invoices"
+      },
+      "entities": [
+        {
+          "name": "invoice",
+          "type": "primary",
+          "expr": "order_id"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "ordered_on",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "invoiced_eur",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "amount_eur"
+        },
+        {
+          "name": "invoice_count",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "NULL"
+        }
+      ]
+    },
+    {
+      "name": "consent_choices",
+      "description": "Each customer's current consent choice per channel: the latest event, by recorded_on and then event_id, as crm_consent_state keeps it. A customer who never recorded a choice on a channel has no row for it.\n",
+      "node_relation": {
+        "alias": "crm_consent_state",
+        "schema_name": "analytics",
+        "relation_name": "analytics.crm_consent_state"
+      },
+      "entities": [
+        {
+          "name": "consent_choice",
+          "type": "primary",
+          "expr": "'consent_choices'[customer] & \"-\" & 'consent_choices'[channel]"
+        },
+        {
+          "name": "customer",
+          "type": "foreign",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "channel",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "recorded_on",
+          "type": "categorical",
+          "is_partition": false
+        },
+        {
+          "name": "choices_recorded",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "NULL"
+        },
+        {
+          "name": "consents_granted",
+          "type": "categorical",
+          "is_partition": false,
+          "expr": "NULL"
+        }
+      ]
+    },
+    {
+      "name": "customer_email_consent",
+      "description": "Each customer's current email consent, true or false. A customer who never recorded an email choice counts as not consenting.\n",
+      "node_relation": {
+        "alias": "crm_email_consent",
+        "schema_name": "analytics",
+        "relation_name": "analytics.crm_email_consent"
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "email_consent",
+          "type": "categorical",
+          "is_partition": false
+        }
+      ]
+    },
+    {
+      "name": "customer_segments",
+      "description": "Each customer's spend band. \"high\" means at least 100 EUR invoiced in total, as crm_customer_segments defines it.\n",
+      "node_relation": {
+        "alias": "crm_customer_segments",
+        "schema_name": "analytics",
+        "relation_name": "analytics.crm_customer_segments"
+      },
+      "entities": [
+        {
+          "name": "customer",
+          "type": "primary",
+          "expr": "customer_id"
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "spend_band",
+          "type": "categorical",
+          "is_partition": false
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "revenue_eur",
+      "description": "Total invoiced amount in EUR, from billing_invoices.",
+      "type": "simple",
+      "type_params": {
+        "expr": "amount_eur",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "invoices",
+          "agg": "sum"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    },
+    {
+      "name": "customers",
+      "description": "Number of distinct customers.",
+      "type": "simple",
+      "type_params": {
+        "expr": "customer_id",
+        "input_measures": [],
+        "metric_aggregation_params": {
+          "semantic_model": "customers",
+          "agg": "count_distinct"
+        },
+        "join_to_timespine": false,
+        "is_private": false
+      }
+    }
+  ],
+  "project_configuration": {
+    "time_spine_table_configurations": [],
+    "dsi_package_version": {
+      "major_version": "0",
+      "minor_version": "214",
+      "patch_version": "0"
+    },
+    "time_spines": []
+  },
+  "saved_queries": []
+}

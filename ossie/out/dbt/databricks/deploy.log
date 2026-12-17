@@ -1,0 +1,2 @@
+error: dataset consent_choices has no metric view:
+  fields[consent_choice]: no DATABRICKS entry and no sql; the ANSI_SQL text is not read as Databricks SQL
