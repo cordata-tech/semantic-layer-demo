@@ -5,8 +5,9 @@ by writing SQL against a warehouse, and by asking a semantic layer for named
 metrics.
 
 [Part 1 of a two-part post on cordata.tech, 600 runs](https://cordata.tech/en/blog/agent-semantic-layer-metricflow)
-(2026-12-15), compares the SQL and semantic-layer configurations; part 2, on
-2026-12-17, gives the agents two semantic layers that disagree.
+(2026-12-15), compares the SQL and semantic-layer configurations;
+[part 2, on who owns the definitions](https://cordata.tech/en/blog/semantic-layer-ownership)
+(2026-12-17), gives the agents two semantic layers that disagree.
 
 Every message, tool call and grade behind those posts is in [runs/](runs/) as
 JSONL files, so anyone can check the results by reading them, without Docker,
